@@ -235,6 +235,7 @@
   .kv:first-child{border-top:0}
   .kv b{display:block;font-weight:600}
   .kv small{color:var(--muted);display:block}
+  .sheet .kv svg{width:22px;height:22px;color:var(--accent);flex:none}
   .toggle{width:52px;height:30px;border-radius:999px;background:var(--card2);border:1px solid var(--line2);position:relative;flex:none;transition:.2s}
   .toggle::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.2s}
   .toggle.on{background:var(--accent);border-color:var(--accent)}
@@ -278,9 +279,9 @@
   .detail h2{font-size:2.6rem;letter-spacing:-.05em;line-height:1.02;margin:8px 0 6px}
   .detail .sub{color:var(--muted);font-size:1.05rem;margin-bottom:20px}
   .detail .desc{font-size:1.08rem;color:#e4e4e7;margin-bottom:22px}
-  .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:22px}
-  .facts .f{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 12px}
-  .facts .f b{display:block;font-size:1.1rem;letter-spacing:-.02em}
+  .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:8px;margin-bottom:22px}
+  .facts .f{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 12px;min-width:0}
+  .facts .f b{display:block;font-size:1rem;letter-spacing:-.02em;line-height:1.25;overflow-wrap:anywhere}
   .facts .f small{color:var(--muted)}
   .hl{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
   .hl span{padding:8px 13px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:.9rem}
@@ -343,8 +344,9 @@
 
 <div class="app">
   <header class="head">
-    <button class="ibtn" id="drawerBtn" aria-label="Open menu"><svg><use href="#i-menu"/></svg></button>
+    <button class="ibtn" id="drawerBtn" aria-label="Menu"><svg><use href="#i-menu"/></svg></button>
     <div class="brand">Loca<span>Vista</span></div>
+    <button class="ibtn" id="langBtn" aria-label="Language"><svg><use href="#i-globe"/></svg></button>
     <button class="ibtn" id="filterBtn" aria-label="Filters"><svg><use href="#i-sliders"/></svg><span class="badge" id="filterDot" hidden></span></button>
   </header>
 
@@ -353,14 +355,14 @@
     <section class="view on" id="v-discover">
       <div class="row">
         <div class="tabs grow">
-          <button class="on" data-feed="foryou">For you</button>
-          <button data-feed="stories">Stories</button>
+          <button class="on" data-feed="foryou" data-i18n="tab_foryou">For you</button>
+          <button data-feed="stories" data-i18n="tab_stories">Stories</button>
         </div>
         <button class="locsel" id="locBtn"><svg><use href="#i-pin"/></svg><span id="locLabel">Everywhere</span><svg style="width:16px;height:16px;color:var(--muted)"><use href="#i-chev"/></svg></button>
       </div>
       <div id="feedForYou"><div class="feed" id="feed"></div></div>
       <div id="feedStories" hidden>
-        <p class="lede" style="margin-bottom:12px">Visual previews to browse at your own pace.</p>
+        <p class="lede" style="margin-bottom:12px" data-i18n="stories_lede">Visual previews to browse at your own pace.</p>
         <div class="strip" id="storyStrip"></div>
         <div class="story" id="story"></div>
         <div class="card inlist" id="inStory"></div>
@@ -369,50 +371,50 @@
 
     <!-- SEARCH -->
     <section class="view" id="v-search">
-      <h1 class="big">Find a place.</h1>
-      <p class="lede">Search by name, town, country or the kind of stay you have in mind.</p>
-      <div class="searchbar"><svg><use href="#i-search"/></svg><input id="q" type="search" placeholder="Try “lagoon”, “Italy” or “cabin”" autocomplete="off"><button class="ibtn" id="qClear" hidden aria-label="Clear"><svg><use href="#i-x"/></svg></button></div>
+      <h1 class="big" data-i18n="search_h1">Find a place.</h1>
+      <p class="lede" data-i18n="search_lede">Search by name, town, country or the kind of stay you have in mind.</p>
+      <div class="searchbar"><svg><use href="#i-search"/></svg><input id="q" type="search" data-i18n-ph="search_ph" placeholder="Try “lagoon”, “Japan” or “cabin”" autocomplete="off"><button class="ibtn" id="qClear" hidden aria-label="Clear"><svg><use href="#i-x"/></svg></button></div>
       <div class="chips" id="typeChips"></div>
       <div class="results" id="results"></div>
     </section>
 
     <!-- SAVED -->
     <section class="view" id="v-saved">
-      <h1 class="big">The places you keep.</h1>
-      <p class="lede">Keep your inspiration in one place. Saved places stay on this device.</p>
+      <h1 class="big" data-i18n="saved_h1">The places you keep.</h1>
+      <p class="lede" data-i18n="saved_lede">Keep your inspiration in one place. Saved places stay on this device.</p>
       <div id="savedWrap"></div>
     </section>
 
     <!-- STUDIO -->
     <section class="view" id="v-studio">
-      <h1 class="big">Host Studio.</h1>
-      <p class="lede">Publish a listing or a story. It goes live in Discover and on your profile as a Trace.</p>
+      <h1 class="big" data-i18n="studio_h1">Host Studio.</h1>
+      <p class="lede" data-i18n="studio_lede">Publish a listing or a story. It goes live in Discover and on your profile as a Trace.</p>
       <div class="seg">
-        <button class="on" data-studio="new">New Trace</button>
-        <button data-studio="mine">My Traces <span id="traceCount" class="muted"></span></button>
+        <button class="on" data-studio="new"><span data-i18n="seg_new">New Trace</span></button>
+        <button data-studio="mine"><span data-i18n="seg_mine">My Traces</span> <span id="traceCount" class="muted"></span></button>
       </div>
       <div id="studioNew">
         <div class="preview"><div class="pcard" id="studioPreview"></div></div>
         <form id="traceForm" autocomplete="off">
-          <div class="field"><label>Place name</label><input class="inp" id="fName" placeholder="Villa Corail" maxlength="48" required></div>
+          <div class="field"><label data-i18n="f_name">Place name</label><input class="inp" id="fName" placeholder="Villa Corail" maxlength="48" required></div>
           <div class="two">
-            <div class="field"><label>Town</label><input class="inp" id="fCity" placeholder="Grand Baie" maxlength="40" required></div>
-            <div class="field"><label>Country</label><input class="inp" id="fCountry" placeholder="Mauritius" maxlength="40" required></div>
+            <div class="field"><label data-i18n="f_city">Town</label><input class="inp" id="fCity" placeholder="Grand Baie" maxlength="40" required></div>
+            <div class="field"><label data-i18n="f_country">Country</label><input class="inp" id="fCountry" placeholder="Mauritius" maxlength="40" required></div>
           </div>
           <div class="two">
-            <div class="field"><label>Type</label><select class="inp" id="fType"><option>Villa</option><option>Apartment</option><option>Cabin</option><option>Guesthouse</option><option>Lodge</option><option>Boutique hotel</option><option>Experience</option></select></div>
-            <div class="field"><label>Price <small>(optional)</small></label><input class="inp" id="fPrice" placeholder="from €120 / night" maxlength="32"></div>
+            <div class="field"><label data-i18n="f_type">Type</label><select class="inp" id="fType"><option value="Villa" data-i18n="w_Villa">Villa</option><option value="Apartment" data-i18n="w_Apartment">Apartment</option><option value="Cabin" data-i18n="w_Cabin">Cabin</option><option value="Guesthouse" data-i18n="w_Guesthouse">Guesthouse</option><option value="Lodge" data-i18n="w_Lodge">Lodge</option><option value="Boutique hotel" data-i18n="w_Boutique hotel">Boutique hotel</option><option value="Experience" data-i18n="w_Experience">Experience</option></select></div>
+            <div class="field"><label><span data-i18n="f_price">Price</span> <small data-i18n="optional">(optional)</small></label><input class="inp" id="fPrice" placeholder="from €120 / night" maxlength="32"></div>
           </div>
-          <div class="field"><label>One-line tagline</label><input class="inp" id="fTag" placeholder="Soft light, an open garden and a blue horizon." maxlength="90"></div>
-          <div class="field"><label>Description</label><textarea class="inp" id="fDesc" placeholder="What makes this place worth remembering?" maxlength="600"></textarea></div>
-          <div class="field"><label>Highlights <small>(comma separated)</small></label><input class="inp" id="fHl" placeholder="Sea view, Pool, Breakfast, Kayaks" maxlength="160"></div>
-          <div class="field"><label>Photos <small>(optional, up to 6)</small></label>
-            <div class="drop" id="drop"><svg><use href="#i-image"/></svg><div>Tap to add photos</div><small class="muted">Stored on this device only</small></div>
+          <div class="field"><label data-i18n="f_tag">One-line tagline</label><input class="inp" id="fTag" data-i18n-ph="f_tag_ph" placeholder="Soft light, an open garden and a blue horizon." maxlength="90"></div>
+          <div class="field"><label data-i18n="f_desc">Description</label><textarea class="inp" id="fDesc" data-i18n-ph="f_desc_ph" placeholder="What makes this place worth remembering?" maxlength="600"></textarea></div>
+          <div class="field"><label><span data-i18n="f_hl">Highlights</span> <small data-i18n="f_hl_hint">(comma separated)</small></label><input class="inp" id="fHl" data-i18n-ph="f_hl_ph" placeholder="Sea view, Pool, Breakfast, Kayaks" maxlength="160"></div>
+          <div class="field"><label><span data-i18n="f_photos">Photos</span> <small data-i18n="f_photos_hint">(optional, up to 6)</small></label>
+            <div class="drop" id="drop"><svg><use href="#i-image"/></svg><div data-i18n="drop_tap">Tap to add photos</div><small class="muted" data-i18n="drop_sub">Stored on this device only</small></div>
             <input type="file" id="fPhotos" accept="image/*" multiple hidden>
             <div class="photos" id="photoGrid"></div>
           </div>
-          <div class="field"><label>Illustration <small>(used when no photo is set)</small></label><div class="swatches" id="swatches"></div></div>
-          <div class="row" style="gap:10px;margin-top:8px"><button type="submit" class="pill grow" style="justify-content:center"><svg><use href="#i-plus"/></svg> Publish Trace</button><button type="button" class="pill ghost" id="fReset">Reset</button></div>
+          <div class="field"><label><span data-i18n="f_illu">Illustration</span> <small data-i18n="f_illu_hint">(used when no photo is set)</small></label><div class="swatches" id="swatches"></div></div>
+          <div class="row" style="gap:10px;margin-top:8px"><button type="submit" class="pill grow" style="justify-content:center"><svg><use href="#i-plus"/></svg> <span data-i18n="publish">Publish Trace</span></button><button type="button" class="pill ghost" id="fReset" data-i18n="reset">Reset</button></div>
         </form>
       </div>
       <div id="studioMine" hidden></div>
@@ -420,46 +422,46 @@
 
     <!-- PROFILE -->
     <section class="view" id="v-profile">
-      <h1 class="big">Your LocaVista identity.</h1>
-      <p class="lede">Show how you travel or host, while sensitive data stays in your private area.</p>
-      <button class="pill" id="editProfileBtn" style="margin-bottom:18px"><svg><use href="#i-edit"/></svg> Edit profile</button>
+      <h1 class="big" data-i18n="prof_h1">Your LocaVista identity.</h1>
+      <p class="lede" data-i18n="prof_lede">Show how you travel or host, while sensitive data stays in your private area.</p>
+      <button class="pill" id="editProfileBtn" style="margin-bottom:18px"><svg><use href="#i-edit"/></svg> <span data-i18n="edit_profile">Edit profile</span></button>
       <div class="card idcard">
         <div class="avatar" id="pAvatar">J</div>
         <h2 id="pName">Josh Kisnorbo</h2>
         <div class="handle"><i>@</i><span id="pHandle">voyageur</span></div>
-        <div class="bio" id="pBio">Add a short bio about the way you travel or host.</div>
+        <div class="bio" id="pBio"></div>
         <div class="metas">
-          <span><svg><use href="#i-pin"/></svg><span id="pLoc">Location not set</span></span>
-          <span><svg><use href="#i-studio"/></svg><span id="pRole">Traveller</span></span>
-          <span id="pVis"><svg><use href="#i-eye-off"/></svg><span>Private</span></span>
+          <span><svg><use href="#i-pin"/></svg><span id="pLoc"></span></span>
+          <span><svg><use href="#i-studio"/></svg><span id="pRole"></span></span>
+          <span id="pVis"></span>
         </div>
-        <button class="pill ghost" id="copyLink"><svg><use href="#i-copy"/></svg> Copy link</button>
+        <button class="pill ghost" id="copyLink"><svg><use href="#i-copy"/></svg> <span data-i18n="copy_link">Copy link</span></button>
       </div>
       <div class="seg">
-        <button class="on" data-ptab="activity">Activity</button>
-        <button data-ptab="collections">Collections</button>
-        <button data-ptab="account">Account &amp; security</button>
+        <button class="on" data-ptab="activity" data-i18n="tab_activity">Activity</button>
+        <button data-ptab="collections" data-i18n="tab_collections">Collections</button>
+        <button data-ptab="account" data-i18n="tab_account">Account &amp; security</button>
       </div>
       <div class="card" id="pActivity"></div>
       <div class="card" id="pCollections" hidden></div>
       <div class="card" id="pAccount" hidden></div>
       <div class="card" style="margin-top:14px">
-        <div class="caps">Footprint</div>
+        <div class="caps" data-i18n="footprint">Footprint</div>
         <div class="stats">
-          <button data-go="studio"><b id="stTraces">0</b><span>Traces</span></button>
-          <div><b id="stFollowers">0</b><span>followers</span></div>
-          <button data-go="saved"><b id="stSaved">0</b><span>saved</span></button>
+          <button data-go="studio"><b id="stTraces">0</b><span data-i18n="traces">Traces</span></button>
+          <div><b id="stFollowers">0</b><span data-i18n="followers">followers</span></div>
+          <button data-go="saved"><b id="stSaved">0</b><span data-i18n="saved_w">saved</span></button>
         </div>
       </div>
     </section>
   </main>
 
   <nav class="nav" id="nav">
-    <button class="on" data-view="discover"><svg><use href="#i-compass"/></svg>Discover</button>
-    <button data-view="search"><svg><use href="#i-search"/></svg>Search</button>
-    <button data-view="saved"><svg><use href="#i-bookmark"/></svg>Saved</button>
-    <button data-view="studio"><svg><use href="#i-studio"/></svg>Studio</button>
-    <button data-view="profile"><svg><use href="#i-user"/></svg>Profile</button>
+    <button class="on" data-view="discover"><svg><use href="#i-compass"/></svg><span data-i18n="nav_discover">Discover</span></button>
+    <button data-view="search"><svg><use href="#i-search"/></svg><span data-i18n="nav_search">Search</span></button>
+    <button data-view="saved"><svg><use href="#i-bookmark"/></svg><span data-i18n="nav_saved">Saved</span></button>
+    <button data-view="studio"><svg><use href="#i-studio"/></svg><span data-i18n="nav_studio">Studio</span></button>
+    <button data-view="profile"><svg><use href="#i-user"/></svg><span data-i18n="nav_profile">Profile</span></button>
   </nav>
 </div>
 
@@ -467,32 +469,43 @@
 <div class="scrim" id="scrim"></div>
 <aside class="drawer" id="drawer" aria-label="Menu">
   <div class="brand">Loca<span style="color:var(--accent)">Vista</span></div>
-  <button class="dl" data-view="discover"><svg><use href="#i-compass"/></svg>Discover</button>
-  <button class="dl" data-view="search"><svg><use href="#i-search"/></svg>Search</button>
-  <button class="dl" data-view="saved"><svg><use href="#i-bookmark"/></svg>Saved</button>
-  <button class="dl" data-view="studio"><svg><use href="#i-studio"/></svg>Host Studio</button>
-  <button class="dl" data-view="profile"><svg><use href="#i-user"/></svg>Profile</button>
+  <button class="dl" data-view="discover"><svg><use href="#i-compass"/></svg><span data-i18n="nav_discover">Discover</span></button>
+  <button class="dl" data-view="search"><svg><use href="#i-search"/></svg><span data-i18n="nav_search">Search</span></button>
+  <button class="dl" data-view="saved"><svg><use href="#i-bookmark"/></svg><span data-i18n="nav_saved">Saved</span></button>
+  <button class="dl" data-view="studio"><svg><use href="#i-studio"/></svg><span data-i18n="dr_studio">Host Studio</span></button>
+  <button class="dl" data-view="profile"><svg><use href="#i-user"/></svg><span data-i18n="nav_profile">Profile</span></button>
   <div class="sep"></div>
-  <button class="dl" id="shareApp"><svg><use href="#i-share"/></svg>Share LocaVista</button>
-  <button class="dl" id="resetAll"><svg><use href="#i-trash"/></svg>Clear my data on this device</button>
-  <div class="about">LocaVista keeps saved places, Traces and your profile in this browser. Nothing is sent to a server.</div>
+  <div class="caps" style="padding:4px 12px 8px" data-i18n="language">Language</div>
+  <div class="chips" id="langChipsDrawer" style="padding:0 8px 8px"></div>
+  <div class="sep"></div>
+  <button class="dl" id="shareApp"><svg><use href="#i-share"/></svg><span data-i18n="share_app">Share LocaVista</span></button>
+  <button class="dl" id="resetAll"><svg><use href="#i-trash"/></svg><span data-i18n="dr_clear">Clear my data on this device</span></button>
+  <div class="about" data-i18n="dr_about">LocaVista keeps saved places, Traces and your profile in this browser. Nothing is sent to a server.</div>
 </aside>
+
+<!-- LANGUAGE SHEET -->
+<div class="sheet" id="langSheet" role="dialog" aria-label="Language">
+  <div class="grab"></div>
+  <h3 data-i18n="language">Language</h3>
+  <div class="sub" data-i18n="lang_sub">Place descriptions are shown in the language their host wrote them in.</div>
+  <div id="langList"></div>
+</div>
 
 <!-- FILTER SHEET -->
 <div class="sheet" id="filterSheet" role="dialog" aria-label="Filters">
   <div class="grab"></div>
-  <h3>Filters</h3>
-  <div class="sub">Narrow the feed to what you feel like.</div>
-  <div class="field"><label>Region</label><div class="chips" id="regionChips"></div></div>
-  <div class="field"><label>Type of place</label><div class="chips" id="filterTypeChips"></div></div>
-  <div class="foot"><button class="pill ghost" id="filterClear">Clear</button><button class="pill" id="filterApply">Show places</button></div>
+  <h3 data-i18n="filters">Filters</h3>
+  <div class="sub" data-i18n="filters_sub">Narrow the feed to what you feel like.</div>
+  <div class="field"><label data-i18n="region">Region</label><div class="chips" id="regionChips"></div></div>
+  <div class="field"><label data-i18n="type_of_place">Type of place</label><div class="chips" id="filterTypeChips"></div></div>
+  <div class="foot"><button class="pill ghost" id="filterClear" data-i18n="clear">Clear</button><button class="pill" id="filterApply" data-i18n="show_places">Show places</button></div>
 </div>
 
 <!-- LOCATION SHEET -->
 <div class="sheet" id="locSheet" role="dialog" aria-label="Location">
   <div class="grab"></div>
-  <h3>Where to?</h3>
-  <div class="sub">Pick a country or browse everywhere.</div>
+  <h3 data-i18n="where_to">Where to?</h3>
+  <div class="sub" data-i18n="where_sub">Pick a country or browse everywhere.</div>
   <div id="locList"></div>
 </div>
 
@@ -502,37 +515,37 @@
   <h3 id="shareTitle">Share</h3>
   <div class="sub" id="shareSub"></div>
   <div class="foot" style="flex-direction:column">
-    <button class="pill" id="shareCopy"><svg><use href="#i-copy"/></svg> Copy link</button>
-    <a class="pill dark" id="shareWa" target="_blank" rel="noopener"><svg><use href="#i-chat"/></svg> Send on WhatsApp</a>
-    <button class="pill ghost" id="shareNative" hidden><svg><use href="#i-share"/></svg> More options</button>
+    <button class="pill" id="shareCopy"><svg><use href="#i-copy"/></svg> <span data-i18n="copy_link">Copy link</span></button>
+    <a class="pill dark" id="shareWa" target="_blank" rel="noopener"><svg><use href="#i-chat"/></svg> <span data-i18n="send_wa">Send on WhatsApp</span></a>
+    <button class="pill ghost" id="shareNative" hidden><svg><use href="#i-share"/></svg> <span data-i18n="more_options">More options</span></button>
   </div>
 </div>
 
 <!-- COMMENTS SHEET -->
 <div class="sheet" id="commentSheet" role="dialog" aria-label="Comments">
   <div class="grab"></div>
-  <h3 id="cTitle">Comments</h3>
-  <div class="sub">Notes are kept on this device.</div>
+  <h3 id="cTitle">Notes</h3>
+  <div class="sub" data-i18n="notes_sub">Notes are kept on this device.</div>
   <div class="comments" id="cList"></div>
-  <form class="cform" id="cForm"><input class="inp" id="cInput" placeholder="Leave a note about this place" maxlength="240" required><button class="pill" type="submit">Post</button></form>
+  <form class="cform" id="cForm"><input class="inp" id="cInput" data-i18n-ph="note_ph" placeholder="Leave a note about this place" maxlength="240" required><button class="pill" type="submit" data-i18n="post">Post</button></form>
 </div>
 
 <!-- EDIT PROFILE SHEET -->
 <div class="sheet" id="profileSheet" role="dialog" aria-label="Edit profile">
   <div class="grab"></div>
-  <h3>Edit profile</h3>
-  <div class="sub">Everything here stays on this device.</div>
+  <h3 data-i18n="edit_profile">Edit profile</h3>
+  <div class="sub" data-i18n="ep_sub">Everything here stays on this device.</div>
   <form id="profileForm">
-    <div class="row" style="gap:14px;margin-bottom:16px"><div class="avatar" id="epAvatar" style="margin:0;width:64px;height:64px;font-size:1.4rem">J</div><div><button type="button" class="pill sm dark" id="epPhotoBtn">Change photo</button> <button type="button" class="pill sm ghost" id="epPhotoRm">Remove</button><input type="file" id="epPhoto" accept="image/*" hidden></div></div>
-    <div class="field"><label>Name</label><input class="inp" id="epName" maxlength="40" required></div>
-    <div class="field"><label>Handle</label><input class="inp" id="epHandle" maxlength="24" pattern="[a-z0-9._]+" title="lowercase letters, numbers, dots"></div>
-    <div class="field"><label>Bio</label><textarea class="inp" id="epBio" maxlength="160" style="min-height:80px"></textarea></div>
+    <div class="row" style="gap:14px;margin-bottom:16px"><div class="avatar" id="epAvatar" style="margin:0;width:64px;height:64px;font-size:1.4rem">J</div><div><button type="button" class="pill sm dark" id="epPhotoBtn" data-i18n="change_photo">Change photo</button> <button type="button" class="pill sm ghost" id="epPhotoRm" data-i18n="remove">Remove</button><input type="file" id="epPhoto" accept="image/*" hidden></div></div>
+    <div class="field"><label data-i18n="name">Name</label><input class="inp" id="epName" maxlength="40" required></div>
+    <div class="field"><label data-i18n="handle">Handle</label><input class="inp" id="epHandle" maxlength="24" pattern="[a-z0-9._]+" title="a-z 0-9 . _"></div>
+    <div class="field"><label data-i18n="bio">Bio</label><textarea class="inp" id="epBio" maxlength="160" style="min-height:80px"></textarea></div>
     <div class="two">
-      <div class="field"><label>Location</label><input class="inp" id="epLoc" maxlength="40" placeholder="Mauritius"></div>
-      <div class="field"><label>I am a</label><select class="inp" id="epRole"><option>Traveller</option><option>Host</option><option>Traveller &amp; Host</option></select></div>
+      <div class="field"><label data-i18n="location">Location</label><input class="inp" id="epLoc" maxlength="40" placeholder="Mauritius"></div>
+      <div class="field"><label data-i18n="iam">I am a</label><select class="inp" id="epRole"><option value="Traveller" data-i18n="w_Traveller">Traveller</option><option value="Host" data-i18n="w_Host">Host</option><option value="Traveller & Host" data-i18n="w_Traveller & Host">Traveller &amp; Host</option></select></div>
     </div>
-    <div class="kv"><div><b>Private profile</b><small>Hide your footprint from the public link</small></div><button type="button" class="toggle on" id="epPrivate" aria-label="Private profile"></button></div>
-    <div class="foot"><button type="button" class="pill ghost" data-close>Cancel</button><button type="submit" class="pill">Save</button></div>
+    <div class="kv"><div><b data-i18n="acc_private_h">Private profile</b><small data-i18n="acc_private_p">Hide your footprint from the public link</small></div><button type="button" class="toggle on" id="epPrivate" aria-label="Private profile"></button></div>
+    <div class="foot"><button type="button" class="pill ghost" data-close data-i18n="cancel">Cancel</button><button type="submit" class="pill" data-i18n="save">Save</button></div>
   </form>
 </div>
 
@@ -545,6 +558,112 @@
 </div>
 
 <div class="toast" id="toast"><span id="toastMsg"></span></div>
+
+<script>
+"use strict";
+/* ============================ LANGUAGES ============================ */
+var LANGS={en:'English',fr:'Français',es:'Español',pt:'Português',de:'Deutsch',it:'Italiano'};
+var I18N={
+en:{nav_discover:'Discover',nav_search:'Search',nav_saved:'Saved',nav_studio:'Studio',nav_profile:'Profile',dr_studio:'Host Studio',dr_clear:'Clear my data on this device',dr_about:'LocaVista keeps saved places, Traces and your profile in this browser. Nothing is sent to a server.',share_app:'Share LocaVista',language:'Language',lang_sub:'Place descriptions are shown in the language their host wrote them in.',
+tab_foryou:'For you',tab_stories:'Stories',everywhere:'Everywhere',stories_lede:'Visual previews to browse at your own pace.',chip_demo:'Demo · illustration',chip_photo:'Photo',chip_yours:'Your Trace',explore:'Explore this place',story_demo:'Photo story · Demo',story_yours:'Photo story · Yours',in_story:'In this story',pause:'Pause',play:'Play slideshow',hosted_by:'Hosted by',explore_short:'Explore',feed_empty_h:'Nothing here yet',feed_empty_p:'No place matches these filters. Try another region or type.',clear_filters:'Clear filters',
+search_h1:'Find a place.',search_lede:'Search by name, town, country or the kind of stay you have in mind.',search_ph:'Try “lagoon”, “Japan” or “cabin”',all:'All',no_match_h:'No match',no_match_p:'Try a town, a country or a kind of stay.',places_n:'{n} places',place_n:'{n} place',
+saved_h1:'The places you keep.',saved_lede:'Keep your inspiration in one place. Saved places stay on this device.',saved_n:'{n} saved',saved_empty_h:'Your journal starts with one place',saved_empty_p:'Tap the bookmark on a card to find it here.',explore_places:'Explore places',
+studio_h1:'Host Studio.',studio_lede:'Publish a listing or a story. It goes live in Discover and on your profile as a Trace.',seg_new:'New Trace',seg_mine:'My Traces',f_name:'Place name',f_city:'Town',f_country:'Country',f_type:'Type',f_price:'Price',optional:'(optional)',f_tag:'One-line tagline',f_tag_ph:'Soft light, an open garden and a blue horizon.',f_desc:'Description',f_desc_ph:'What makes this place worth remembering?',f_hl:'Highlights',f_hl_hint:'(comma separated)',f_hl_ph:'Sea view, Pool, Breakfast, Kayaks',f_photos:'Photos',f_photos_hint:'(optional, up to 6)',drop_tap:'Tap to add photos',drop_sub:'Stored on this device only',f_illu:'Illustration',f_illu_hint:'(used when no photo is set)',publish:'Publish Trace',reset:'Reset',mine_empty_h:'Your next Trace starts here',mine_empty_p:'Listings and stories you publish will appear here, in Discover and on your profile.',new_trace:'New Trace',del_confirm:'Delete “{n}”?',your_place:'Your place',somewhere:'Somewhere',from_studio:'Published from Host Studio',your_traces:'Your Traces',
+prof_h1:'Your LocaVista identity.',prof_lede:'Show how you travel or host, while sensitive data stays in your private area.',edit_profile:'Edit profile',bio_ph:'Add a short bio about the way you travel or host.',loc_unset:'Location not set',private:'Private',public:'Public',copy_link:'Copy link',tab_activity:'Activity',tab_collections:'Collections',tab_account:'Account & security',recent_traces:'Recent Traces',act_empty_h:'Your next Trace starts here',act_empty_p:'Published listings, stories and observations will appear on this profile.',open_studio:'Open Host Studio',col_empty_h:'No collections yet',col_empty_p:'Saved places are grouped by country here.',footprint:'Footprint',traces:'Traces',followers:'followers',saved_w:'saved',acc_local_h:'Local profile',acc_local_p:'Not signed in. Your data lives in this browser only.',acc_private_h:'Private profile',acc_private_p:'Hide your footprint from the public link',acc_link:'Public link',copy:'Copy',acc_export_h:'Export my data',acc_export_p:'Saved places, Traces, notes and profile as JSON',export:'Export',acc_clear_h:'Clear this device',acc_clear_p:'Remove everything LocaVista stored here',clear:'Clear',clear_confirm:'Clear saved places, Traces, notes and your profile on this device?',
+ep_sub:'Everything here stays on this device.',change_photo:'Change photo',remove:'Remove',name:'Name',handle:'Handle',bio:'Bio',location:'Location',iam:'I am a',cancel:'Cancel',save:'Save',
+filters:'Filters',filters_sub:'Narrow the feed to what you feel like.',region:'Region',type_of_place:'Type of place',any:'Any',show_places:'Show places',where_to:'Where to?',where_sub:'Pick a country or browse everywhere.',
+share:'Share',share_sub_app:'Send the app to a friend.',send_wa:'Send on WhatsApp',more_options:'More options',copy_prompt:'Copy this link',
+notes:'Notes',notes_sub:'Notes are kept on this device.',note_ph:'Leave a note about this place',post:'Post',no_notes:'No notes yet. Be the first to leave one.',no_notes_yet:'No notes yet.',note_added:'Note added',
+type:'Type',price:'Price',on_request:'On request',highlights:'Highlights',gallery:'Gallery',open_maps:'Open in Maps',leave_note:'Leave a note',
+t_saved:'Saved',t_removed:'Removed from Saved',t_copied:'Link copied',t_profile_copied:'Profile link copied',t_published:'Published',t_deleted:'Deleted',t_profile_saved:'Profile saved',t_export:'Export ready',t_storage:'Not enough storage for these photos. Try fewer or smaller photos.',t_max_photos:'6 photos max',t_photo_large:'Photo too large to store. Try a smaller one.',
+w_Villa:'Villa',w_Apartment:'Apartment',w_Cabin:'Cabin',w_Guesthouse:'Guesthouse',w_Lodge:'Lodge','w_Boutique hotel':'Boutique hotel',w_Experience:'Experience',w_Traveller:'Traveller',w_Host:'Host','w_Traveller & Host':'Traveller & Host',
+w_Europe:'Europe',w_Africa:'Africa','w_Middle East':'Middle East',w_Asia:'Asia',w_Oceania:'Oceania','w_North America':'North America','w_South America':'South America','w_Indian Ocean':'Indian Ocean'},
+fr:{nav_discover:'Découvrir',nav_search:'Recherche',nav_saved:'Favoris',nav_studio:'Studio',nav_profile:'Profil',dr_studio:'Studio hôte',dr_clear:'Effacer mes données sur cet appareil',dr_about:'LocaVista garde vos lieux, Traces et profil dans ce navigateur. Rien n’est envoyé à un serveur.',share_app:'Partager LocaVista',language:'Langue',lang_sub:'Les descriptions des lieux s’affichent dans la langue de leur hôte.',
+tab_foryou:'Pour vous',tab_stories:'Stories',everywhere:'Partout',stories_lede:'Des aperçus visuels à parcourir à votre rythme.',chip_demo:'Démo · illustration',chip_photo:'Photo',chip_yours:'Votre Trace',explore:'Explorer ce lieu',story_demo:'Story photo · Démo',story_yours:'Story photo · À vous',in_story:'Dans cette story',pause:'Pause',play:'Lancer le diaporama',hosted_by:'Hôte :',explore_short:'Explorer',feed_empty_h:'Rien ici pour l’instant',feed_empty_p:'Aucun lieu ne correspond à ces filtres. Essayez une autre région ou un autre type.',clear_filters:'Effacer les filtres',
+search_h1:'Trouver un lieu.',search_lede:'Cherchez par nom, ville, pays ou type de séjour.',search_ph:'Essayez « lagon », « Japon » ou « chalet »',all:'Tous',no_match_h:'Aucun résultat',no_match_p:'Essayez une ville, un pays ou un type de séjour.',places_n:'{n} lieux',place_n:'{n} lieu',
+saved_h1:'Les lieux que vous gardez.',saved_lede:'Gardez votre inspiration au même endroit. Vos favoris restent sur cet appareil.',saved_n:'{n} enregistrés',saved_empty_h:'Votre journal commence par un lieu',saved_empty_p:'Touchez le marque-page d’une carte pour le retrouver ici.',explore_places:'Explorer les lieux',
+studio_h1:'Studio hôte.',studio_lede:'Publiez une annonce ou une story. Elle apparaît dans Découvrir et sur votre profil comme une Trace.',seg_new:'Nouvelle Trace',seg_mine:'Mes Traces',f_name:'Nom du lieu',f_city:'Ville',f_country:'Pays',f_type:'Type',f_price:'Prix',optional:'(facultatif)',f_tag:'Accroche en une ligne',f_tag_ph:'Lumière douce, un jardin ouvert et un horizon bleu.',f_desc:'Description',f_desc_ph:'Qu’est-ce qui rend ce lieu mémorable ?',f_hl:'Points forts',f_hl_hint:'(séparés par des virgules)',f_hl_ph:'Vue mer, Piscine, Petit-déjeuner, Kayaks',f_photos:'Photos',f_photos_hint:'(facultatif, 6 max)',drop_tap:'Touchez pour ajouter des photos',drop_sub:'Stockées sur cet appareil uniquement',f_illu:'Illustration',f_illu_hint:'(utilisée sans photo)',publish:'Publier la Trace',reset:'Réinitialiser',mine_empty_h:'Votre prochaine Trace commence ici',mine_empty_p:'Les annonces et stories publiées apparaîtront ici, dans Découvrir et sur votre profil.',new_trace:'Nouvelle Trace',del_confirm:'Supprimer « {n} » ?',your_place:'Votre lieu',somewhere:'Quelque part',from_studio:'Publié depuis le Studio hôte',your_traces:'Vos Traces',
+prof_h1:'Votre identité LocaVista.',prof_lede:'Montrez comment vous voyagez ou accueillez, vos données sensibles restent privées.',edit_profile:'Modifier le profil',bio_ph:'Ajoutez une courte bio sur votre façon de voyager ou d’accueillir.',loc_unset:'Lieu non défini',private:'Privé',public:'Public',copy_link:'Copier le lien',tab_activity:'Activité',tab_collections:'Collections',tab_account:'Compte & sécurité',recent_traces:'Traces récentes',act_empty_h:'Votre prochaine Trace commence ici',act_empty_p:'Vos annonces, stories et observations publiées apparaîtront sur ce profil.',open_studio:'Ouvrir le Studio hôte',col_empty_h:'Pas encore de collection',col_empty_p:'Vos favoris sont regroupés par pays ici.',footprint:'Empreinte',traces:'Traces',followers:'abonnés',saved_w:'favoris',acc_local_h:'Profil local',acc_local_p:'Non connecté. Vos données restent dans ce navigateur.',acc_private_h:'Profil privé',acc_private_p:'Masquer votre empreinte sur le lien public',acc_link:'Lien public',copy:'Copier',acc_export_h:'Exporter mes données',acc_export_p:'Favoris, Traces, notes et profil en JSON',export:'Exporter',acc_clear_h:'Effacer cet appareil',acc_clear_p:'Supprimer tout ce que LocaVista a stocké ici',clear:'Effacer',clear_confirm:'Effacer les favoris, Traces, notes et votre profil sur cet appareil ?',
+ep_sub:'Tout reste sur cet appareil.',change_photo:'Changer la photo',remove:'Retirer',name:'Nom',handle:'Identifiant',bio:'Bio',location:'Lieu',iam:'Je suis',cancel:'Annuler',save:'Enregistrer',
+filters:'Filtres',filters_sub:'Affinez le fil selon vos envies.',region:'Région',type_of_place:'Type de lieu',any:'Tous',show_places:'Voir les lieux',where_to:'Où aller ?',where_sub:'Choisissez un pays ou parcourez partout.',
+share:'Partager',share_sub_app:'Envoyez l’app à un ami.',send_wa:'Envoyer sur WhatsApp',more_options:'Plus d’options',copy_prompt:'Copiez ce lien',
+notes:'Notes',notes_sub:'Les notes restent sur cet appareil.',note_ph:'Laissez une note sur ce lieu',post:'Publier',no_notes:'Pas encore de note. Soyez le premier.',no_notes_yet:'Pas encore de note.',note_added:'Note ajoutée',
+type:'Type',price:'Prix',on_request:'Sur demande',highlights:'Points forts',gallery:'Galerie',open_maps:'Ouvrir dans Maps',leave_note:'Laisser une note',
+t_saved:'Enregistré',t_removed:'Retiré des favoris',t_copied:'Lien copié',t_profile_copied:'Lien du profil copié',t_published:'Publié',t_deleted:'Supprimé',t_profile_saved:'Profil enregistré',t_export:'Export prêt',t_storage:'Pas assez d’espace pour ces photos. Essayez moins de photos ou plus petites.',t_max_photos:'6 photos max',t_photo_large:'Photo trop lourde. Essayez-en une plus petite.',
+w_Villa:'Villa',w_Apartment:'Appartement',w_Cabin:'Chalet',w_Guesthouse:'Maison d’hôtes',w_Lodge:'Lodge','w_Boutique hotel':'Hôtel boutique',w_Experience:'Expérience',w_Traveller:'Voyageur',w_Host:'Hôte','w_Traveller & Host':'Voyageur & Hôte',
+w_Europe:'Europe',w_Africa:'Afrique','w_Middle East':'Moyen-Orient',w_Asia:'Asie',w_Oceania:'Océanie','w_North America':'Amérique du Nord','w_South America':'Amérique du Sud','w_Indian Ocean':'Océan Indien'},
+es:{nav_discover:'Descubrir',nav_search:'Buscar',nav_saved:'Guardados',nav_studio:'Estudio',nav_profile:'Perfil',dr_studio:'Estudio de anfitrión',dr_clear:'Borrar mis datos en este dispositivo',dr_about:'LocaVista guarda tus lugares, Trazas y perfil en este navegador. Nada se envía a un servidor.',share_app:'Compartir LocaVista',language:'Idioma',lang_sub:'Las descripciones se muestran en el idioma en que las escribió el anfitrión.',
+tab_foryou:'Para ti',tab_stories:'Historias',everywhere:'Todo el mundo',stories_lede:'Vistas previas para recorrer a tu ritmo.',chip_demo:'Demo · ilustración',chip_photo:'Foto',chip_yours:'Tu Traza',explore:'Explorar este lugar',story_demo:'Historia · Demo',story_yours:'Historia · Tuya',in_story:'En esta historia',pause:'Pausa',play:'Reproducir',hosted_by:'Anfitrión:',explore_short:'Explorar',feed_empty_h:'Nada por aquí todavía',feed_empty_p:'Ningún lugar coincide con estos filtros. Prueba otra región o tipo.',clear_filters:'Quitar filtros',
+search_h1:'Encuentra un lugar.',search_lede:'Busca por nombre, ciudad, país o tipo de estancia.',search_ph:'Prueba «laguna», «Japón» o «cabaña»',all:'Todos',no_match_h:'Sin resultados',no_match_p:'Prueba una ciudad, un país o un tipo de estancia.',places_n:'{n} lugares',place_n:'{n} lugar',
+saved_h1:'Los lugares que guardas.',saved_lede:'Tu inspiración en un solo sitio. Se guarda en este dispositivo.',saved_n:'{n} guardados',saved_empty_h:'Tu diario empieza con un lugar',saved_empty_p:'Toca el marcador de una tarjeta para verla aquí.',explore_places:'Explorar lugares',
+studio_h1:'Estudio de anfitrión.',studio_lede:'Publica un alojamiento o una historia. Aparece en Descubrir y en tu perfil como una Traza.',seg_new:'Nueva Traza',seg_mine:'Mis Trazas',f_name:'Nombre del lugar',f_city:'Ciudad',f_country:'País',f_type:'Tipo',f_price:'Precio',optional:'(opcional)',f_tag:'Frase de una línea',f_tag_ph:'Luz suave, un jardín abierto y un horizonte azul.',f_desc:'Descripción',f_desc_ph:'¿Qué hace que este lugar sea inolvidable?',f_hl:'Destacados',f_hl_hint:'(separados por comas)',f_hl_ph:'Vista al mar, Piscina, Desayuno, Kayaks',f_photos:'Fotos',f_photos_hint:'(opcional, hasta 6)',drop_tap:'Toca para añadir fotos',drop_sub:'Solo se guardan en este dispositivo',f_illu:'Ilustración',f_illu_hint:'(se usa si no hay foto)',publish:'Publicar Traza',reset:'Restablecer',mine_empty_h:'Tu próxima Traza empieza aquí',mine_empty_p:'Lo que publiques aparecerá aquí, en Descubrir y en tu perfil.',new_trace:'Nueva Traza',del_confirm:'¿Eliminar «{n}»?',your_place:'Tu lugar',somewhere:'En algún lugar',from_studio:'Publicado desde el Estudio',your_traces:'Tus Trazas',
+prof_h1:'Tu identidad LocaVista.',prof_lede:'Muestra cómo viajas o recibes; tus datos sensibles quedan en privado.',edit_profile:'Editar perfil',bio_ph:'Añade una breve bio sobre cómo viajas o recibes.',loc_unset:'Ubicación sin definir',private:'Privado',public:'Público',copy_link:'Copiar enlace',tab_activity:'Actividad',tab_collections:'Colecciones',tab_account:'Cuenta y seguridad',recent_traces:'Trazas recientes',act_empty_h:'Tu próxima Traza empieza aquí',act_empty_p:'Tus publicaciones, historias y notas aparecerán en este perfil.',open_studio:'Abrir el Estudio',col_empty_h:'Aún no hay colecciones',col_empty_p:'Tus lugares guardados se agrupan aquí por país.',footprint:'Huella',traces:'Trazas',followers:'seguidores',saved_w:'guardados',acc_local_h:'Perfil local',acc_local_p:'Sin sesión. Tus datos viven solo en este navegador.',acc_private_h:'Perfil privado',acc_private_p:'Oculta tu huella en el enlace público',acc_link:'Enlace público',copy:'Copiar',acc_export_h:'Exportar mis datos',acc_export_p:'Guardados, Trazas, notas y perfil en JSON',export:'Exportar',acc_clear_h:'Borrar este dispositivo',acc_clear_p:'Eliminar todo lo que LocaVista guardó aquí',clear:'Borrar',clear_confirm:'¿Borrar guardados, Trazas, notas y tu perfil en este dispositivo?',
+ep_sub:'Todo se queda en este dispositivo.',change_photo:'Cambiar foto',remove:'Quitar',name:'Nombre',handle:'Usuario',bio:'Bio',location:'Ubicación',iam:'Soy',cancel:'Cancelar',save:'Guardar',
+filters:'Filtros',filters_sub:'Ajusta el feed a lo que te apetece.',region:'Región',type_of_place:'Tipo de lugar',any:'Todos',show_places:'Ver lugares',where_to:'¿A dónde?',where_sub:'Elige un país o explora todo el mundo.',
+share:'Compartir',share_sub_app:'Envía la app a un amigo.',send_wa:'Enviar por WhatsApp',more_options:'Más opciones',copy_prompt:'Copia este enlace',
+notes:'Notas',notes_sub:'Las notas se guardan en este dispositivo.',note_ph:'Deja una nota sobre este lugar',post:'Publicar',no_notes:'Aún no hay notas. Sé el primero.',no_notes_yet:'Aún no hay notas.',note_added:'Nota añadida',
+type:'Tipo',price:'Precio',on_request:'A consultar',highlights:'Destacados',gallery:'Galería',open_maps:'Abrir en Maps',leave_note:'Dejar una nota',
+t_saved:'Guardado',t_removed:'Quitado de guardados',t_copied:'Enlace copiado',t_profile_copied:'Enlace del perfil copiado',t_published:'Publicado',t_deleted:'Eliminado',t_profile_saved:'Perfil guardado',t_export:'Exportación lista',t_storage:'No hay espacio para estas fotos. Prueba con menos o más pequeñas.',t_max_photos:'Máximo 6 fotos',t_photo_large:'Foto demasiado grande. Prueba una más pequeña.',
+w_Villa:'Villa',w_Apartment:'Apartamento',w_Cabin:'Cabaña',w_Guesthouse:'Casa de huéspedes',w_Lodge:'Lodge','w_Boutique hotel':'Hotel boutique',w_Experience:'Experiencia',w_Traveller:'Viajero',w_Host:'Anfitrión','w_Traveller & Host':'Viajero y anfitrión',
+w_Europe:'Europa',w_Africa:'África','w_Middle East':'Oriente Medio',w_Asia:'Asia',w_Oceania:'Oceanía','w_North America':'Norteamérica','w_South America':'Sudamérica','w_Indian Ocean':'Océano Índico'},
+pt:{nav_discover:'Descobrir',nav_search:'Pesquisar',nav_saved:'Guardados',nav_studio:'Estúdio',nav_profile:'Perfil',dr_studio:'Estúdio do anfitrião',dr_clear:'Apagar os meus dados neste aparelho',dr_about:'O LocaVista guarda os seus lugares, Traços e perfil neste navegador. Nada é enviado para um servidor.',share_app:'Partilhar o LocaVista',language:'Idioma',lang_sub:'As descrições aparecem no idioma em que o anfitrião as escreveu.',
+tab_foryou:'Para si',tab_stories:'Histórias',everywhere:'Todo o mundo',stories_lede:'Pré-visualizações para explorar ao seu ritmo.',chip_demo:'Demo · ilustração',chip_photo:'Foto',chip_yours:'O seu Traço',explore:'Explorar este lugar',story_demo:'História · Demo',story_yours:'História · Sua',in_story:'Nesta história',pause:'Pausa',play:'Reproduzir',hosted_by:'Anfitrião:',explore_short:'Explorar',feed_empty_h:'Ainda nada por aqui',feed_empty_p:'Nenhum lugar corresponde a estes filtros. Tente outra região ou tipo.',clear_filters:'Limpar filtros',
+search_h1:'Encontre um lugar.',search_lede:'Pesquise por nome, cidade, país ou tipo de estadia.',search_ph:'Tente «lagoa», «Japão» ou «cabana»',all:'Todos',no_match_h:'Sem resultados',no_match_p:'Tente uma cidade, um país ou um tipo de estadia.',places_n:'{n} lugares',place_n:'{n} lugar',
+saved_h1:'Os lugares que guarda.',saved_lede:'A sua inspiração num só sítio. Fica guardada neste aparelho.',saved_n:'{n} guardados',saved_empty_h:'O seu diário começa com um lugar',saved_empty_p:'Toque no marcador de um cartão para o encontrar aqui.',explore_places:'Explorar lugares',
+studio_h1:'Estúdio do anfitrião.',studio_lede:'Publique um alojamento ou uma história. Aparece em Descobrir e no seu perfil como um Traço.',seg_new:'Novo Traço',seg_mine:'Os meus Traços',f_name:'Nome do lugar',f_city:'Cidade',f_country:'País',f_type:'Tipo',f_price:'Preço',optional:'(opcional)',f_tag:'Frase de uma linha',f_tag_ph:'Luz suave, um jardim aberto e um horizonte azul.',f_desc:'Descrição',f_desc_ph:'O que torna este lugar inesquecível?',f_hl:'Destaques',f_hl_hint:'(separados por vírgulas)',f_hl_ph:'Vista mar, Piscina, Pequeno-almoço, Caiaques',f_photos:'Fotos',f_photos_hint:'(opcional, até 6)',drop_tap:'Toque para adicionar fotos',drop_sub:'Guardadas apenas neste aparelho',f_illu:'Ilustração',f_illu_hint:'(usada quando não há foto)',publish:'Publicar Traço',reset:'Repor',mine_empty_h:'O seu próximo Traço começa aqui',mine_empty_p:'O que publicar aparecerá aqui, em Descobrir e no seu perfil.',new_trace:'Novo Traço',del_confirm:'Eliminar «{n}»?',your_place:'O seu lugar',somewhere:'Algures',from_studio:'Publicado a partir do Estúdio',your_traces:'Os seus Traços',
+prof_h1:'A sua identidade LocaVista.',prof_lede:'Mostre como viaja ou recebe; os dados sensíveis ficam privados.',edit_profile:'Editar perfil',bio_ph:'Adicione uma breve bio sobre como viaja ou recebe.',loc_unset:'Localização não definida',private:'Privado',public:'Público',copy_link:'Copiar ligação',tab_activity:'Atividade',tab_collections:'Coleções',tab_account:'Conta e segurança',recent_traces:'Traços recentes',act_empty_h:'O seu próximo Traço começa aqui',act_empty_p:'As suas publicações, histórias e notas aparecerão neste perfil.',open_studio:'Abrir o Estúdio',col_empty_h:'Ainda sem coleções',col_empty_p:'Os lugares guardados são agrupados aqui por país.',footprint:'Pegada',traces:'Traços',followers:'seguidores',saved_w:'guardados',acc_local_h:'Perfil local',acc_local_p:'Sem sessão. Os seus dados vivem apenas neste navegador.',acc_private_h:'Perfil privado',acc_private_p:'Ocultar a sua pegada na ligação pública',acc_link:'Ligação pública',copy:'Copiar',acc_export_h:'Exportar os meus dados',acc_export_p:'Guardados, Traços, notas e perfil em JSON',export:'Exportar',acc_clear_h:'Limpar este aparelho',acc_clear_p:'Remover tudo o que o LocaVista guardou aqui',clear:'Limpar',clear_confirm:'Apagar guardados, Traços, notas e o seu perfil neste aparelho?',
+ep_sub:'Tudo fica neste aparelho.',change_photo:'Mudar foto',remove:'Remover',name:'Nome',handle:'Utilizador',bio:'Bio',location:'Localização',iam:'Sou',cancel:'Cancelar',save:'Guardar',
+filters:'Filtros',filters_sub:'Ajuste o feed ao que lhe apetece.',region:'Região',type_of_place:'Tipo de lugar',any:'Todos',show_places:'Ver lugares',where_to:'Para onde?',where_sub:'Escolha um país ou explore todo o mundo.',
+share:'Partilhar',share_sub_app:'Envie a app a um amigo.',send_wa:'Enviar por WhatsApp',more_options:'Mais opções',copy_prompt:'Copie esta ligação',
+notes:'Notas',notes_sub:'As notas ficam neste aparelho.',note_ph:'Deixe uma nota sobre este lugar',post:'Publicar',no_notes:'Ainda sem notas. Seja o primeiro.',no_notes_yet:'Ainda sem notas.',note_added:'Nota adicionada',
+type:'Tipo',price:'Preço',on_request:'Sob consulta',highlights:'Destaques',gallery:'Galeria',open_maps:'Abrir no Maps',leave_note:'Deixar uma nota',
+t_saved:'Guardado',t_removed:'Removido dos guardados',t_copied:'Ligação copiada',t_profile_copied:'Ligação do perfil copiada',t_published:'Publicado',t_deleted:'Eliminado',t_profile_saved:'Perfil guardado',t_export:'Exportação pronta',t_storage:'Sem espaço para estas fotos. Tente menos fotos ou mais pequenas.',t_max_photos:'Máximo 6 fotos',t_photo_large:'Foto demasiado grande. Tente uma mais pequena.',
+w_Villa:'Villa',w_Apartment:'Apartamento',w_Cabin:'Cabana',w_Guesthouse:'Casa de hóspedes',w_Lodge:'Lodge','w_Boutique hotel':'Hotel boutique',w_Experience:'Experiência',w_Traveller:'Viajante',w_Host:'Anfitrião','w_Traveller & Host':'Viajante e anfitrião',
+w_Europe:'Europa',w_Africa:'África','w_Middle East':'Médio Oriente',w_Asia:'Ásia',w_Oceania:'Oceania','w_North America':'América do Norte','w_South America':'América do Sul','w_Indian Ocean':'Oceano Índico'},
+de:{nav_discover:'Entdecken',nav_search:'Suche',nav_saved:'Gespeichert',nav_studio:'Studio',nav_profile:'Profil',dr_studio:'Gastgeber-Studio',dr_clear:'Meine Daten auf diesem Gerät löschen',dr_about:'LocaVista speichert Orte, Traces und dein Profil in diesem Browser. Nichts wird an einen Server gesendet.',share_app:'LocaVista teilen',language:'Sprache',lang_sub:'Ortsbeschreibungen erscheinen in der Sprache, in der der Gastgeber sie geschrieben hat.',
+tab_foryou:'Für dich',tab_stories:'Stories',everywhere:'Überall',stories_lede:'Visuelle Vorschauen zum Stöbern in deinem Tempo.',chip_demo:'Demo · Illustration',chip_photo:'Foto',chip_yours:'Dein Trace',explore:'Diesen Ort entdecken',story_demo:'Foto-Story · Demo',story_yours:'Foto-Story · Deine',in_story:'In dieser Story',pause:'Pause',play:'Diashow starten',hosted_by:'Gastgeber:',explore_short:'Entdecken',feed_empty_h:'Noch nichts hier',feed_empty_p:'Kein Ort passt zu diesen Filtern. Probiere eine andere Region oder Art.',clear_filters:'Filter löschen',
+search_h1:'Finde einen Ort.',search_lede:'Suche nach Name, Ort, Land oder Art der Unterkunft.',search_ph:'Versuche „Lagune“, „Japan“ oder „Hütte“',all:'Alle',no_match_h:'Kein Treffer',no_match_p:'Versuche einen Ort, ein Land oder eine Unterkunftsart.',places_n:'{n} Orte',place_n:'{n} Ort',
+saved_h1:'Die Orte, die du behältst.',saved_lede:'Deine Inspiration an einem Platz. Gespeichert auf diesem Gerät.',saved_n:'{n} gespeichert',saved_empty_h:'Dein Journal beginnt mit einem Ort',saved_empty_p:'Tippe auf das Lesezeichen einer Karte, um sie hier zu finden.',explore_places:'Orte entdecken',
+studio_h1:'Gastgeber-Studio.',studio_lede:'Veröffentliche eine Unterkunft oder Story. Sie erscheint unter Entdecken und in deinem Profil als Trace.',seg_new:'Neuer Trace',seg_mine:'Meine Traces',f_name:'Name des Ortes',f_city:'Ort',f_country:'Land',f_type:'Art',f_price:'Preis',optional:'(optional)',f_tag:'Einzeiler',f_tag_ph:'Weiches Licht, ein offener Garten und ein blauer Horizont.',f_desc:'Beschreibung',f_desc_ph:'Was macht diesen Ort unvergesslich?',f_hl:'Highlights',f_hl_hint:'(durch Komma getrennt)',f_hl_ph:'Meerblick, Pool, Frühstück, Kajaks',f_photos:'Fotos',f_photos_hint:'(optional, bis zu 6)',drop_tap:'Tippen, um Fotos hinzuzufügen',drop_sub:'Nur auf diesem Gerät gespeichert',f_illu:'Illustration',f_illu_hint:'(wird ohne Foto verwendet)',publish:'Trace veröffentlichen',reset:'Zurücksetzen',mine_empty_h:'Dein nächster Trace beginnt hier',mine_empty_p:'Was du veröffentlichst, erscheint hier, unter Entdecken und in deinem Profil.',new_trace:'Neuer Trace',del_confirm:'„{n}“ löschen?',your_place:'Dein Ort',somewhere:'Irgendwo',from_studio:'Aus dem Gastgeber-Studio',your_traces:'Deine Traces',
+prof_h1:'Deine LocaVista-Identität.',prof_lede:'Zeige, wie du reist oder gastgibst; sensible Daten bleiben privat.',edit_profile:'Profil bearbeiten',bio_ph:'Füge eine kurze Bio hinzu, wie du reist oder gastgibst.',loc_unset:'Kein Standort',private:'Privat',public:'Öffentlich',copy_link:'Link kopieren',tab_activity:'Aktivität',tab_collections:'Sammlungen',tab_account:'Konto & Sicherheit',recent_traces:'Neueste Traces',act_empty_h:'Dein nächster Trace beginnt hier',act_empty_p:'Veröffentlichte Unterkünfte, Stories und Notizen erscheinen in diesem Profil.',open_studio:'Studio öffnen',col_empty_h:'Noch keine Sammlungen',col_empty_p:'Gespeicherte Orte werden hier nach Land gruppiert.',footprint:'Fußabdruck',traces:'Traces',followers:'Follower',saved_w:'gespeichert',acc_local_h:'Lokales Profil',acc_local_p:'Nicht angemeldet. Deine Daten bleiben in diesem Browser.',acc_private_h:'Privates Profil',acc_private_p:'Fußabdruck im öffentlichen Link verbergen',acc_link:'Öffentlicher Link',copy:'Kopieren',acc_export_h:'Meine Daten exportieren',acc_export_p:'Gespeichertes, Traces, Notizen und Profil als JSON',export:'Exportieren',acc_clear_h:'Dieses Gerät leeren',acc_clear_p:'Alles entfernen, was LocaVista hier gespeichert hat',clear:'Löschen',clear_confirm:'Gespeicherte Orte, Traces, Notizen und dein Profil auf diesem Gerät löschen?',
+ep_sub:'Alles bleibt auf diesem Gerät.',change_photo:'Foto ändern',remove:'Entfernen',name:'Name',handle:'Nutzername',bio:'Bio',location:'Standort',iam:'Ich bin',cancel:'Abbrechen',save:'Speichern',
+filters:'Filter',filters_sub:'Grenze den Feed nach Lust und Laune ein.',region:'Region',type_of_place:'Art des Ortes',any:'Alle',show_places:'Orte anzeigen',where_to:'Wohin?',where_sub:'Wähle ein Land oder stöbere überall.',
+share:'Teilen',share_sub_app:'Schicke die App einem Freund.',send_wa:'Per WhatsApp senden',more_options:'Mehr Optionen',copy_prompt:'Kopiere diesen Link',
+notes:'Notizen',notes_sub:'Notizen bleiben auf diesem Gerät.',note_ph:'Hinterlasse eine Notiz zu diesem Ort',post:'Posten',no_notes:'Noch keine Notizen. Sei die erste Person.',no_notes_yet:'Noch keine Notizen.',note_added:'Notiz hinzugefügt',
+type:'Art',price:'Preis',on_request:'Auf Anfrage',highlights:'Highlights',gallery:'Galerie',open_maps:'In Maps öffnen',leave_note:'Notiz hinterlassen',
+t_saved:'Gespeichert',t_removed:'Aus Gespeichert entfernt',t_copied:'Link kopiert',t_profile_copied:'Profil-Link kopiert',t_published:'Veröffentlicht',t_deleted:'Gelöscht',t_profile_saved:'Profil gespeichert',t_export:'Export bereit',t_storage:'Nicht genug Speicher für diese Fotos. Versuche weniger oder kleinere Fotos.',t_max_photos:'Max. 6 Fotos',t_photo_large:'Foto zu groß. Versuche ein kleineres.',
+w_Villa:'Villa',w_Apartment:'Apartment',w_Cabin:'Hütte',w_Guesthouse:'Gästehaus',w_Lodge:'Lodge','w_Boutique hotel':'Boutique-Hotel',w_Experience:'Erlebnis',w_Traveller:'Reisende:r',w_Host:'Gastgeber:in','w_Traveller & Host':'Reisende:r & Gastgeber:in',
+w_Europe:'Europa',w_Africa:'Afrika','w_Middle East':'Naher Osten',w_Asia:'Asien',w_Oceania:'Ozeanien','w_North America':'Nordamerika','w_South America':'Südamerika','w_Indian Ocean':'Indischer Ozean'},
+it:{nav_discover:'Scopri',nav_search:'Cerca',nav_saved:'Salvati',nav_studio:'Studio',nav_profile:'Profilo',dr_studio:'Studio host',dr_clear:'Cancella i miei dati su questo dispositivo',dr_about:'LocaVista conserva luoghi, Tracce e profilo in questo browser. Nulla viene inviato a un server.',share_app:'Condividi LocaVista',language:'Lingua',lang_sub:'Le descrizioni dei luoghi appaiono nella lingua in cui l’host le ha scritte.',
+tab_foryou:'Per te',tab_stories:'Storie',everywhere:'Ovunque',stories_lede:'Anteprime visive da sfogliare con calma.',chip_demo:'Demo · illustrazione',chip_photo:'Foto',chip_yours:'La tua Traccia',explore:'Esplora questo luogo',story_demo:'Storia fotografica · Demo',story_yours:'Storia fotografica · Tua',in_story:'In questa storia',pause:'Pausa',play:'Avvia slideshow',hosted_by:'Host:',explore_short:'Esplora',feed_empty_h:'Ancora niente qui',feed_empty_p:'Nessun luogo corrisponde a questi filtri. Prova un’altra regione o tipo.',clear_filters:'Azzera filtri',
+search_h1:'Trova un luogo.',search_lede:'Cerca per nome, città, paese o tipo di soggiorno.',search_ph:'Prova «laguna», «Giappone» o «baita»',all:'Tutti',no_match_h:'Nessun risultato',no_match_p:'Prova una città, un paese o un tipo di soggiorno.',places_n:'{n} luoghi',place_n:'{n} luogo',
+saved_h1:'I luoghi che conservi.',saved_lede:'La tua ispirazione in un solo posto. Resta su questo dispositivo.',saved_n:'{n} salvati',saved_empty_h:'Il tuo diario inizia con un luogo',saved_empty_p:'Tocca il segnalibro su una scheda per ritrovarla qui.',explore_places:'Esplora i luoghi',
+studio_h1:'Studio host.',studio_lede:'Pubblica un annuncio o una storia. Appare in Scopri e sul tuo profilo come Traccia.',seg_new:'Nuova Traccia',seg_mine:'Le mie Tracce',f_name:'Nome del luogo',f_city:'Città',f_country:'Paese',f_type:'Tipo',f_price:'Prezzo',optional:'(facoltativo)',f_tag:'Frase in una riga',f_tag_ph:'Luce morbida, un giardino aperto e un orizzonte blu.',f_desc:'Descrizione',f_desc_ph:'Cosa rende questo luogo indimenticabile?',f_hl:'Punti forti',f_hl_hint:'(separati da virgole)',f_hl_ph:'Vista mare, Piscina, Colazione, Kayak',f_photos:'Foto',f_photos_hint:'(facoltativo, fino a 6)',drop_tap:'Tocca per aggiungere foto',drop_sub:'Salvate solo su questo dispositivo',f_illu:'Illustrazione',f_illu_hint:'(usata se non c’è foto)',publish:'Pubblica Traccia',reset:'Azzera',mine_empty_h:'La tua prossima Traccia inizia qui',mine_empty_p:'Ciò che pubblichi apparirà qui, in Scopri e sul tuo profilo.',new_trace:'Nuova Traccia',del_confirm:'Eliminare «{n}»?',your_place:'Il tuo luogo',somewhere:'Da qualche parte',from_studio:'Pubblicato dallo Studio host',your_traces:'Le tue Tracce',
+prof_h1:'La tua identità LocaVista.',prof_lede:'Mostra come viaggi o ospiti; i dati sensibili restano privati.',edit_profile:'Modifica profilo',bio_ph:'Aggiungi una breve bio su come viaggi o ospiti.',loc_unset:'Posizione non impostata',private:'Privato',public:'Pubblico',copy_link:'Copia link',tab_activity:'Attività',tab_collections:'Collezioni',tab_account:'Account e sicurezza',recent_traces:'Tracce recenti',act_empty_h:'La tua prossima Traccia inizia qui',act_empty_p:'Annunci, storie e note pubblicati appariranno su questo profilo.',open_studio:'Apri lo Studio host',col_empty_h:'Ancora nessuna collezione',col_empty_p:'I luoghi salvati sono raggruppati qui per paese.',footprint:'Impronta',traces:'Tracce',followers:'follower',saved_w:'salvati',acc_local_h:'Profilo locale',acc_local_p:'Non connesso. I tuoi dati vivono solo in questo browser.',acc_private_h:'Profilo privato',acc_private_p:'Nascondi la tua impronta dal link pubblico',acc_link:'Link pubblico',copy:'Copia',acc_export_h:'Esporta i miei dati',acc_export_p:'Salvati, Tracce, note e profilo in JSON',export:'Esporta',acc_clear_h:'Svuota questo dispositivo',acc_clear_p:'Rimuovi tutto ciò che LocaVista ha salvato qui',clear:'Cancella',clear_confirm:'Cancellare salvati, Tracce, note e profilo su questo dispositivo?',
+ep_sub:'Tutto resta su questo dispositivo.',change_photo:'Cambia foto',remove:'Rimuovi',name:'Nome',handle:'Nome utente',bio:'Bio',location:'Posizione',iam:'Sono',cancel:'Annulla',save:'Salva',
+filters:'Filtri',filters_sub:'Restringi il feed a ciò che ti va.',region:'Regione',type_of_place:'Tipo di luogo',any:'Tutti',show_places:'Mostra luoghi',where_to:'Dove?',where_sub:'Scegli un paese o sfoglia ovunque.',
+share:'Condividi',share_sub_app:'Invia l’app a un amico.',send_wa:'Invia su WhatsApp',more_options:'Altre opzioni',copy_prompt:'Copia questo link',
+notes:'Note',notes_sub:'Le note restano su questo dispositivo.',note_ph:'Lascia una nota su questo luogo',post:'Pubblica',no_notes:'Ancora nessuna nota. Sii il primo.',no_notes_yet:'Ancora nessuna nota.',note_added:'Nota aggiunta',
+type:'Tipo',price:'Prezzo',on_request:'Su richiesta',highlights:'Punti forti',gallery:'Galleria',open_maps:'Apri in Maps',leave_note:'Lascia una nota',
+t_saved:'Salvato',t_removed:'Rimosso dai salvati',t_copied:'Link copiato',t_profile_copied:'Link del profilo copiato',t_published:'Pubblicato',t_deleted:'Eliminato',t_profile_saved:'Profilo salvato',t_export:'Esportazione pronta',t_storage:'Spazio insufficiente per queste foto. Prova con meno foto o più piccole.',t_max_photos:'Massimo 6 foto',t_photo_large:'Foto troppo grande. Provane una più piccola.',
+w_Villa:'Villa',w_Apartment:'Appartamento',w_Cabin:'Baita',w_Guesthouse:'Guesthouse',w_Lodge:'Lodge','w_Boutique hotel':'Boutique hotel',w_Experience:'Esperienza',w_Traveller:'Viaggiatore',w_Host:'Host','w_Traveller & Host':'Viaggiatore e host',
+w_Europe:'Europa',w_Africa:'Africa','w_Middle East':'Medio Oriente',w_Asia:'Asia',w_Oceania:'Oceania','w_North America':'Nord America','w_South America':'Sud America','w_Indian Ocean':'Oceano Indiano'}
+};
+var lang='en';
+function T(k,v){var s=(I18N[lang]&&I18N[lang][k]!=null)?I18N[lang][k]:(I18N.en[k]!=null?I18N.en[k]:k);if(v!=null)s=s.replace('{n}',v);return s;}
+function W(name){if(!name)return '';if(name==='own')return T('your_traces');var k='w_'+name,s=T(k);return s===k?name:s;}
+function detectLang(){
+  try{var s=localStorage.getItem('lv_lang');if(s&&I18N[s])return s;}catch(e){}
+  try{var ls=navigator.languages||[navigator.language||''];for(var i=0;i<ls.length;i++){var c=(ls[i]||'').slice(0,2).toLowerCase();if(I18N[c])return c;}}catch(e){}
+  return 'en';
+}
+function applyStatic(){
+  document.documentElement.lang=lang;
+  document.querySelectorAll('[data-i18n]').forEach(function(el){el.textContent=T(el.getAttribute('data-i18n'));});
+  document.querySelectorAll('[data-i18n-ph]').forEach(function(el){el.setAttribute('placeholder',T(el.getAttribute('data-i18n-ph')));});
+  document.title='LocaVista · '+T('saved_h1').replace(/\.$/,'');
+}
+</script>
 <script>
 "use strict";
 /* ============================ DATA ============================ */
@@ -586,9 +705,81 @@ var PLACES=[
   {id:'chamarel-lodge',name:'Chamarel Forest Lodge',city:'Chamarel',country:'Mauritius',region:'Indian Ocean',type:'Lodge',scene:'forest',moods:['dawn','day','dusk'],price:'from Rs 5 800 / night',host:'Priya',hostSub:'Eco lodge · Black River',
    tagline:'Wooden lodges in the hills above the Seven Coloured Earths.',desc:'Four stilted lodges in the forest above Chamarel, with a view down the valley to the sea. Monkeys at breakfast, rum distillery down the road, and the Black River gorges for the day.',
    hl:['Forest view','Stilted lodge','Hiking','Rum tasting','Birdlife'],maps:'Chamarel, Mauritius',
-   story:['Dawn mist in the trees, the valley slowly appearing.','Midday: the forest, the sea far below.','Dusk from the deck, bats over the canopy.']}
+   story:['Dawn mist in the trees, the valley slowly appearing.','Midday: the forest, the sea far below.','Dusk from the deck, bats over the canopy.']},
+  {id:'machiya-kyoto',name:'Machiya Kamogawa',city:'Kyoto',country:'Japan',region:'Asia',type:'Guesthouse',scene:'city',moods:['dawn','dusk','night'],price:'from ¥28,000 / night',host:'Haruka',hostSub:'Third-generation machiya · Kyoto',
+   tagline:'A wooden townhouse one street back from the river.',desc:'A restored machiya in Kiyamachi, with tatami rooms around a small inner garden and a cedar bath at the back. The Kamo river path is thirty seconds away, and Gion is a fifteen-minute walk over the bridge.',
+   hl:['Inner garden','Cedar bath','Tatami rooms','River path','Gion nearby'],maps:'Kiyamachi, Kyoto, Japan',
+   story:['Dawn on the Kamo, herons and runners and nobody else.','Lanterns come on in Pontocho at dusk.','The garden at night, lit from the engawa.']},
+  {id:'hoi-an-garden',name:'Nhà Vườn Hội An',city:'Hoi An',country:'Vietnam',region:'Asia',type:'Villa',scene:'rice',moods:['dawn','day','dusk'],price:'from ₫1,800,000 / night',host:'Linh',hostSub:'Family garden house · Cẩm Thanh',
+   tagline:'A garden house between the rice fields and the old town.',desc:'Five minutes by bicycle from the lanterns of Hoi An, but surrounded by paddies and coconut palms. Breakfast is bánh mì and Vietnamese coffee on the veranda, and the bikes are included.',
+   hl:['Rice field view','Bicycles','Veranda breakfast','Old town 5 min','Cooking class'],maps:'Cẩm Thanh, Hoi An, Vietnam',
+   story:['Farmers out before the heat, water still mirror-flat.','Midday green, the whole valley humming.','Lanterns on the Thu Bồn after dark.']},
+  {id:'kerala-backwater',name:'Backwater House',city:'Alleppey',country:'India',region:'Asia',type:'Lodge',scene:'lagoon',moods:['dawn','day','dusk'],price:'from ₹7,500 / night',host:'Meera',hostSub:'Kettuvallam host · Kerala',
+   tagline:'A teak house on the edge of the Kerala backwaters.',desc:'A quiet house on a narrow finger of land between two canals, reachable by boat. Meals are Keralan and served on a banana leaf. Kingfishers work the water all day.',
+   hl:['Canal front','Boat transfer','Keralan meals','Birdlife','Ayurvedic massage'],maps:'Alappuzha, Kerala, India',
+   story:['First light on the canal, the ferry going past.','Midday under the coconut palms.','Dusk, the water turns copper.']},
+  {id:'wadi-rum-camp',name:'Wadi Rum Night Camp',city:'Wadi Rum',country:'Jordan',region:'Middle East',type:'Experience',scene:'desert',moods:['dusk','day','night'],price:'from JD 85 / night',host:'Salem',hostSub:'Bedouin guide · Wadi Rum village',
+   tagline:'A bubble tent under the clearest sky in Jordan.',desc:'Sandstone towers on every side and nothing else for miles. Dinner is zarb, cooked under the sand. The tents face east so the sunrise wakes you before the alarm does.',
+   hl:['Desert sky','Zarb dinner','Jeep tour','Camel ride','Sunrise view'],maps:'Wadi Rum Protected Area, Jordan',
+   story:['The rock turns red an hour before sunset.','Midday shade behind a sandstone wall.','More stars than anyone is ready for.']},
+  {id:'cappadocia-cave',name:'Cave Suite Göreme',city:'Göreme',country:'Türkiye',region:'Middle East',type:'Boutique hotel',scene:'desert',moods:['dawn','dusk','night'],price:'from ₺4,200 / night',host:'Emre',hostSub:'Cave house · Göreme',
+   tagline:'A room carved into the rock, balloons at first light.',desc:'A suite cut into soft volcanic stone, with a terrace facing the valley where the balloons launch. Cool in summer, warm in winter, and completely silent.',
+   hl:['Balloon view','Rock-cut room','Valley terrace','Breakfast included','Walk to town'],maps:'Göreme, Cappadocia, Türkiye',
+   story:['Balloons at dawn, dozens of them, all at once.','The valley at noon, pale and strange.','Cold clear nights, the terrace to yourself.']},
+  {id:'santorini-cliff',name:'Anemos Cave House',city:'Oia',country:'Greece',region:'Europe',type:'Apartment',scene:'coast',moods:['dusk','day','night'],price:'from €260 / night',host:'Eleni',hostSub:'Cliffside host · Oia',
+   tagline:'Whitewashed walls cut into the caldera wall.',desc:'A small cave house on the Oia cliff, with a plunge pool on the terrace and the whole caldera in front of it. Steep steps down to Ammoudi for fish at the water.',
+   hl:['Caldera view','Plunge pool','Sunset terrace','Ammoudi steps','Sleeps 2'],maps:'Oia, Santorini, Greece',
+   story:['The caldera sunset, worth the crowd once.','Blue and white, midday, no shade anywhere.','Oia at night from the terrace.']},
+  {id:'lofoten-rorbu',name:'Rorbu Reine',city:'Reine',country:'Norway',region:'Europe',type:'Cabin',scene:'mountain',moods:['dawn','day','night'],price:'from kr 2,400 / night',host:'Ingrid',hostSub:'Fisherman’s cabin · Lofoten',
+   tagline:'A red fishing cabin on stilts over the fjord.',desc:'A traditional rorbu on the water at Reine, with the Lofoten peaks straight up behind it. Midnight sun in June, northern lights from September, and drying racks for cod either way.',
+   hl:['Fjord front','Northern lights','Hiking','Sauna','Kayak hire'],maps:'Reine, Lofoten, Norway',
+   story:['Four in the morning in June and it never got dark.','The peaks come down to the water on both sides.','Green light over the fjord in autumn.']},
+  {id:'big-sur-cabin',name:'Ridge Cabin Big Sur',city:'Big Sur',country:'United States',region:'North America',type:'Cabin',scene:'coast',moods:['day','dusk','night'],price:'from $340 / night',host:'Dana',hostSub:'Off-grid host · Coast Ridge',
+   tagline:'Redwoods behind, the Pacific a thousand feet below.',desc:'An off-grid cabin on the ridge above Highway 1, solar-powered, with a wood stove and an outdoor tub facing west. Fog rolls in most afternoons and burns off by morning.',
+   hl:['Ocean view','Off-grid solar','Outdoor tub','Redwood trail','Wood stove'],maps:'Big Sur, California, United States',
+   story:['Fog underneath you, sun above, most mornings.','The coast road from a thousand feet up.','No light pollution for fifty miles.']},
+  {id:'oaxaca-casa',name:'Casa Cactus',city:'Oaxaca',country:'Mexico',region:'North America',type:'Boutique hotel',scene:'desert',moods:['day','dusk','night'],price:'from $2,400 MXN / night',host:'Ximena',hostSub:'Casa in Jalatlaco · Oaxaca',
+   tagline:'A courtyard of cactus and colour in Jalatlaco.',desc:'Six rooms around a planted courtyard in the quietest barrio in Oaxaca, ten minutes from Santo Domingo. Mezcal on the roof, and the best tlayudas two streets away.',
+   hl:['Courtyard','Rooftop mezcal','Walk to centre','Cooking class','Local market'],maps:'Jalatlaco, Oaxaca, Mexico',
+   story:['Jacaranda and cactus, everything painted.','Rooftop at dusk, church bells and mezcal.','Jalatlaco stays quiet after dark.']},
+  {id:'banff-lodge',name:'Larch Lodge',city:'Banff',country:'Canada',region:'North America',type:'Lodge',scene:'mountain',moods:['dawn','day','night'],price:'from C$310 / night',host:'Tom',hostSub:'Mountain lodge · Bow Valley',
+   tagline:'Timber and glass under the Rockies.',desc:'A lodge in the Bow Valley with a stone fireplace and a wall of glass facing Cascade Mountain. Elk in the meadow most evenings, and the Sunshine road twenty minutes away in winter.',
+   hl:['Rockies view','Fireplace','Ski shuttle','Hot tub','Trailhead'],maps:'Banff, Alberta, Canada',
+   story:['First light hits Cascade before the valley.','Larches turn gold for two weeks in September.','Cold, clear, and the sky is full.']},
+  {id:'patagonia-refugio',name:'Refugio Chaltén',city:'El Chaltén',country:'Argentina',region:'South America',type:'Cabin',scene:'mountain',moods:['dawn','day','dusk'],price:'from US$120 / night',host:'Facundo',hostSub:'Mountain guide · El Chaltén',
+   tagline:'A cabin facing Fitz Roy, trailhead at the door.',desc:'A small A-frame at the edge of El Chaltén, looking straight at the Fitz Roy massif. The Laguna de los Tres trail starts a hundred metres away. Wind is part of the deal.',
+   hl:['Fitz Roy view','Trailhead','Wood stove','Drying room','Guide available'],maps:'El Chaltén, Santa Cruz, Argentina',
+   story:['Fitz Roy goes red for about four minutes at dawn.','Clear days are rare and completely worth waiting for.','Patagonian dusk lasts an hour and a half.']},
+  {id:'rio-santa-teresa',name:'Casa Santa Teresa',city:'Rio de Janeiro',country:'Brazil',region:'South America',type:'Apartment',scene:'city',moods:['dusk','day','night'],price:'from R$680 / night',host:'Bruno',hostSub:'Santa Teresa · Rio',
+   tagline:'A hillside terrace over the whole bay.',desc:'A colonial house on the Santa Teresa hill, with a pool on the terrace and Guanabara Bay laid out below. The bonde tram runs past the corner and Lapa is a short ride down.',
+   hl:['Bay view','Pool terrace','Bonde tram','Lapa nearby','Sleeps 4'],maps:'Santa Teresa, Rio de Janeiro, Brazil',
+   story:['The bay from the terrace, Sugarloaf on the right.','Afternoon heat, everyone in the pool.','Rio at night, the whole hill lit up below.']},
+  {id:'queenstown-house',name:'Wakatipu House',city:'Queenstown',country:'New Zealand',region:'Oceania',type:'Villa',scene:'mountain',moods:['dawn','day','dusk'],price:'from NZ$480 / night',host:'Aroha',hostSub:'Lakeside host · Wakatipu',
+   tagline:'Glass and cedar above Lake Wakatipu.',desc:'A house on the slope above the lake, facing the Remarkables across the water. Ski fields in winter, the Routeburn in summer, and a hot tub on the deck all year.',
+   hl:['Lake view','Hot tub','Ski fields','Trail access','Sleeps 8'],maps:'Queenstown, Otago, New Zealand',
+   story:['The Remarkables catch the first light across the lake.','Wakatipu is impossibly blue on a clear day.','Dusk over the lake, the mountains going flat and dark.']},
+  {id:'byron-shack',name:'Wategos Shack',city:'Byron Bay',country:'Australia',region:'Oceania',type:'Guesthouse',scene:'island',moods:['dawn','day','dusk'],price:'from A$390 / night',host:'Marli',hostSub:'Byron local · Wategos',
+   tagline:'Barefoot walk from the deck to the point.',desc:'A timber shack a hundred metres from Wategos Beach, under the lighthouse. Dolphins in the bay most mornings, whales from June, and the point break around the corner.',
+   hl:['Beach access','Surfboards','Outdoor shower','Lighthouse walk','Whale season'],maps:'Wategos Beach, Byron Bay, Australia',
+   story:['Dawn at the most easterly point in Australia.','Dolphins in the bay, most mornings, no charge.','The lighthouse walk at dusk.']},
+  {id:'zanzibar-banda',name:'Banda Kizimkazi',city:'Kizimkazi',country:'Tanzania',region:'Africa',type:'Lodge',scene:'island',moods:['day','dusk','night'],price:'from $150 / night',host:'Asha',hostSub:'Beach banda · Zanzibar south',
+   tagline:'A thatched banda on the quiet end of Zanzibar.',desc:'Four bandas on the south coast, away from the Nungwi crowds. Makuti thatch, no glass in the windows, and a reef you can swim to. Fish is whatever came in that morning.',
+   hl:['Beach front','Reef snorkel','Open-air rooms','Dhow trip','Fresh seafood'],maps:'Kizimkazi, Zanzibar, Tanzania',
+   story:['Low tide goes out for half a kilometre.','Dhows come back in the late afternoon.','No streetlights, so the sky does the work.']},
+  {id:'cape-town-loft',name:'Bo-Kaap Loft',city:'Cape Town',country:'South Africa',region:'Africa',type:'Apartment',scene:'mountain',moods:['day','dusk','night'],price:'from R2,100 / night',host:'Nadia',hostSub:'Bo-Kaap · Cape Town',
+   tagline:'Table Mountain from the kitchen window.',desc:'A loft on a steep painted street in the Bo-Kaap, with Table Mountain filling one window and the harbour in the other. The Company Gardens and the city are a ten-minute downhill walk.',
+   hl:['Table Mountain view','City walk','Rooftop','Cape Malay food','Sleeps 4'],maps:'Bo-Kaap, Cape Town, South Africa',
+   story:['The tablecloth cloud comes over most summer afternoons.','Painted houses, mountain behind, every street.','The city lights from the roof.']},
+  {id:'maldives-overwater',name:'Thundi Water Villa',city:'Fulidhoo',country:'Maldives',region:'Indian Ocean',type:'Villa',scene:'island',moods:['day','dawn','dusk'],price:'from $420 / night',host:'Ibrahim',hostSub:'Local island host · Vaavu Atoll',
+   tagline:'Steps from the deck straight into the lagoon.',desc:'A water villa off a local island in Vaavu Atoll, not a resort. Reef sharks under the deck at dusk, manta season from May, and the village a two-minute walk along the sand.',
+   hl:['Over water','Reef access','Manta season','Local island','Snorkel gear'],maps:'Fulidhoo, Vaavu Atoll, Maldives',
+   story:['The lagoon has about six colours before nine in the morning.','Reef sharks come through under the deck at dusk.','Nothing but water in every direction.']},
+  {id:'praslin-anse',name:'Anse Lazio Cabin',city:'Praslin',country:'Seychelles',region:'Indian Ocean',type:'Cabin',scene:'island',moods:['day','dusk','dawn'],price:'from €180 / night',host:'Céline',hostSub:'Praslin · Baie Sainte Anne',
+   tagline:'Granite boulders, takamaka shade, one beach.',desc:'A wooden cabin above Anse Lazio, five minutes down a path through takamaka trees to what most people think is the best beach in the Seychelles. Vallée de Mai is fifteen minutes by car.',
+   hl:['Beach path','Granite coast','Vallée de Mai','Snorkelling','Car included'],maps:'Anse Lazio, Praslin, Seychelles',
+   story:['The boulders at Anse Lazio, first thing, empty.','Takamaka shade for the middle of the day.','Sunset from the north end of the beach.']},
 ];
-var REGIONS=['Europe','Indian Ocean','Africa','Asia'];
+var REGIONS=['Europe','North America','South America','Asia','Middle East','Africa','Oceania','Indian Ocean'];
 var TYPES=['Villa','Apartment','Cabin','Guesthouse','Lodge','Boutique hotel','Experience'];
 
 /* ============================ SCENES ============================ */
@@ -705,22 +896,22 @@ function filtered(){
   });
 }
 function cardHTML(p,i,n){
-  var src=p.photos&&p.photos.length?'Photo':(p.mine?'Your Trace':'Demo · illustration');
+  var src=p.photos&&p.photos.length?T('chip_photo'):(p.mine?T('chip_yours'):T('chip_demo'));
   return '<article class="pcard" data-id="'+p.id+'"><div class="art">'+artOf(p,0)+'</div>'+
     '<div class="top"><span class="chip">'+icon('image')+esc(src)+'</span><span class="counter">'+pad(i+1)+' <small>/ '+pad(n)+'</small></span></div>'+
     '<div class="actions"><button class="act bm'+(isSaved(p.id)?' on':'')+'" data-save="'+p.id+'" aria-label="Save">'+icon(isSaved(p.id)?'bookmark-f':'bookmark')+'</button><button class="act" data-share="'+p.id+'" aria-label="Share">'+icon('share')+'</button><button class="act" data-comment="'+p.id+'" aria-label="Comments">'+icon('chat')+'</button></div>'+
-    '<div class="bottom"><div class="loc">'+icon('pin')+esc(p.city)+' <i>·</i> <i>'+esc(p.country)+'</i></div><h2>'+esc(p.name)+'</h2><div class="tag">'+esc(p.tagline||'')+'</div><button class="pill white" data-open="'+p.id+'">Explore this place '+icon('arrow')+'</button></div></article>';
+    '<div class="bottom"><div class="loc">'+icon('pin')+esc(p.city)+' <i>·</i> <i>'+esc(p.country)+'</i></div><h2>'+esc(p.name)+'</h2><div class="tag">'+esc(p.tagline||'')+'</div><button class="pill white" data-open="'+p.id+'">'+T('explore')+' '+icon('arrow')+'</button></div></article>';
 }
 function renderFeed(){
   var list=filtered(),f=$('feed');
-  if(!list.length){f.innerHTML='<div class="card empty"><div class="ic">'+icon('compass')+'</div><h3>Nothing here yet</h3><p>No place matches these filters. Try another region or type.</p><button class="pill" id="feedClear">Clear filters</button></div>';$('feedClear').onclick=function(){filters={region:null,type:null,country:null};save('filters',filters);syncFilterUI();renderFeed();};return;}
+  if(!list.length){f.innerHTML='<div class="card empty"><div class="ic">'+icon('compass')+'</div><h3>'+T('feed_empty_h')+'</h3><p>'+T('feed_empty_p')+'</p><button class="pill" id="feedClear">'+T('clear_filters')+'</button></div>';$('feedClear').onclick=function(){filters={region:null,type:null,country:null};save('filters',filters);syncFilterUI();renderFeed();};return;}
   f.innerHTML=list.map(function(p,i){return cardHTML(p,i,list.length);}).join('');
   $('filterDot').hidden=!(filters.region||filters.type);
-  $('locLabel').textContent=filters.country||'Everywhere';
+  $('locLabel').textContent=filters.country||T('everywhere');
 }
 function syncFilterUI(){
-  $('regionChips').innerHTML=['Everywhere'].concat(REGIONS).map(function(r){var v=r==='Everywhere'?null:r;return '<button type="button" class="fchip'+(filters.region===v?' on':'')+'" data-region="'+(v||'')+'">'+r+'</button>';}).join('');
-  $('filterTypeChips').innerHTML=['Any'].concat(TYPES).map(function(t){var v=t==='Any'?null:t;return '<button type="button" class="fchip'+(filters.type===v?' on':'')+'" data-ftype="'+(v||'')+'">'+t+'</button>';}).join('');
+  $('regionChips').innerHTML=[null].concat(REGIONS).map(function(r){return '<button type="button" class="fchip'+(filters.region===r?' on':'')+'" data-region="'+(r||'')+'">'+(r?W(r):T('everywhere'))+'</button>';}).join('');
+  $('filterTypeChips').innerHTML=[null].concat(TYPES).map(function(t){return '<button type="button" class="fchip'+(filters.type===t?' on':'')+'" data-ftype="'+(t||'')+'">'+(t?W(t):T('any'))+'</button>';}).join('');
 }
 var pending={};
 $('regionChips').addEventListener('click',function(e){var b=e.target.closest('[data-region]');if(!b)return;pending.region=b.dataset.region||null;b.parentNode.querySelectorAll('.fchip').forEach(function(x){x.classList.toggle('on',x===b);});});
@@ -731,7 +922,7 @@ $('filterClear').onclick=function(){filters={region:null,type:null,country:null}
 $('locBtn').onclick=function(){
   var cs={};all().forEach(function(p){cs[p.country]=(cs[p.country]||0)+1;});
   var keys=Object.keys(cs).sort();
-  $('locList').innerHTML='<button class="dl kv" style="width:100%;text-align:left" data-country=""><div><b>Everywhere</b><small>'+all().length+' places</small></div>'+(filters.country?'':icon('check'))+'</button>'+keys.map(function(c){return '<button class="kv" style="width:100%;text-align:left" data-country="'+esc(c)+'"><div><b>'+esc(c)+'</b><small>'+cs[c]+' place'+(cs[c]>1?'s':'')+'</small></div>'+(filters.country===c?'<svg style="width:22px;height:22px;color:var(--accent)"><use href="#i-check"/></svg>':'')+'</button>';}).join('');
+  $('locList').innerHTML='<button class="dl kv" style="width:100%;text-align:left" data-country=""><div><b>'+T('everywhere')+'</b><small>'+T('places_n',all().length)+'</small></div>'+(filters.country?'':icon('check'))+'</button>'+keys.map(function(c){return '<button class="kv" style="width:100%;text-align:left" data-country="'+esc(c)+'"><div><b>'+esc(c)+'</b><small>'+(cs[c]>1?T('places_n',cs[c]):T('place_n',cs[c]))+'</small></div>'+(filters.country===c?'<svg style="width:22px;height:22px;color:var(--accent)"><use href="#i-check"/></svg>':'')+'</button>';}).join('');
   openSheet('locSheet');
 };
 $('locList').addEventListener('click',function(e){var b=e.target.closest('[data-country]');if(!b)return;filters.country=b.dataset.country||null;save('filters',filters);renderFeed();renderResults();closeAll();});
@@ -746,7 +937,7 @@ document.addEventListener('click',function(e){
 });
 function toggleSave(id){
   var p=byId(id);if(!p)return;
-  var i=saved.indexOf(id);if(i>-1){saved.splice(i,1);toast('Removed from Saved');}else{saved.unshift(id);toast('Saved · '+p.name);}
+  var i=saved.indexOf(id);if(i>-1){saved.splice(i,1);toast(T('t_removed'));}else{saved.unshift(id);toast(T('t_saved')+' · '+p.name);}
   save('saved',saved);
   document.querySelectorAll('[data-save="'+id+'"]').forEach(function(b){b.classList.toggle('on',isSaved(id));b.innerHTML=icon(isSaved(id)?'bookmark-f':'bookmark');});
   if(view==='saved')renderSaved();if(view==='profile')renderProfile();
@@ -774,16 +965,16 @@ function showStory(i){
   var el=$('story');
   el.innerHTML='<div class="slides">'+S.map(function(s,k){return '<div class="slide'+(k===0?' on':'')+'">'+s.art+'</div>';}).join('')+'</div>'+
     '<div class="tapzone"><span data-tap="-1"></span><span data-tap="1"></span></div>'+
-    '<div class="top"><span class="chip caps">Photo story · '+(p.mine?'Yours':'Demo')+'</span><button class="act" style="width:44px;height:44px" data-save="'+p.id+'" aria-label="Save">'+icon(isSaved(p.id)?'bookmark-f':'bookmark')+'</button></div>'+
+    '<div class="top"><span class="chip caps">'+(p.mine?T('story_yours'):T('story_demo'))+'</span><button class="act" style="width:44px;height:44px" data-save="'+p.id+'" aria-label="Save">'+icon(isSaved(p.id)?'bookmark-f':'bookmark')+'</button></div>'+
     '<div class="bars">'+S.map(function(){return '<i><b></b></i>';}).join('')+'</div>'+
     '<div class="bottom"><div class="meta">'+esc(p.city)+', '+esc(p.country)+' · <span id="sCount">1/'+S.length+'</span></div><h2>'+esc(p.name)+'</h2><div class="cap" id="sCap">'+esc(S[0].cap)+'</div>'+
-    '<div class="ctl"><button class="act" id="sPrev" aria-label="Previous">'+icon('left')+'</button><button class="pill" id="sPlay">'+icon('pause')+' <span>Pause</span></button><button class="act" id="sNext" aria-label="Next">'+icon('right')+'</button><span class="grow"></span><button class="act" data-open="'+p.id+'" aria-label="Open place">'+icon('arrow')+'</button></div></div>';
+    '<div class="ctl"><button class="act" id="sPrev" aria-label="Previous">'+icon('left')+'</button><button class="pill" id="sPlay">'+icon('pause')+' <span>'+T('pause')+'</span></button><button class="act" id="sNext" aria-label="Next">'+icon('right')+'</button><span class="grow"></span><button class="act" data-open="'+p.id+'" aria-label="Open place">'+icon('arrow')+'</button></div></div>';
   el.style.setProperty('--dur',DUR+'ms');
   $('sPrev').onclick=function(){step(-1);};$('sNext').onclick=function(){step(1);};
-  $('sPlay').onclick=function(){storyPlaying=!storyPlaying;el.classList.toggle('paused',!storyPlaying);$('sPlay').innerHTML=icon(storyPlaying?'pause':'play')+' <span>'+(storyPlaying?'Pause':'Play slideshow')+'</span>';if(storyPlaying)arm();else clearTimeout(storyTimer);};
+  $('sPlay').onclick=function(){storyPlaying=!storyPlaying;el.classList.toggle('paused',!storyPlaying);$('sPlay').innerHTML=icon(storyPlaying?'pause':'play')+' <span>'+(storyPlaying?T('pause'):T('play'))+'</span>';if(storyPlaying)arm();else clearTimeout(storyTimer);};
   el.querySelectorAll('[data-tap]').forEach(function(z){z.onclick=function(){step(+z.dataset.tap);};});
-  $('inStory').innerHTML='<div class="caps">In this story</div>'+S.map(function(s,k){return '<button class="it" style="width:100%;text-align:left" data-slide="'+k+'"><div class="thumb">'+s.art+'</div><div class="grow"><b>'+esc(p.name)+' · '+(k+1)+'</b><small>'+esc(s.cap)+'</small></div></button>';}).join('')+
-    '<div class="it" style="border-top:1px solid var(--line);padding-top:14px"><div class="grow"><b>'+esc(p.type)+' · '+esc(p.price||'')+'</b><small>Hosted by '+esc(p.host||profile.name)+'</small></div><button class="pill sm white" data-open="'+p.id+'">Explore</button></div>';
+  $('inStory').innerHTML='<div class="caps">'+T('in_story')+'</div>'+S.map(function(s,k){return '<button class="it" style="width:100%;text-align:left" data-slide="'+k+'"><div class="thumb">'+s.art+'</div><div class="grow"><b>'+esc(p.name)+' · '+(k+1)+'</b><small>'+esc(s.cap)+'</small></div></button>';}).join('')+
+    '<div class="it" style="border-top:1px solid var(--line);padding-top:14px"><div class="grow"><b>'+W(p.type)+' · '+esc(p.price||'')+'</b><small>'+T('hosted_by')+' '+esc(p.host||profile.name)+'</small></div><button class="pill sm white" data-open="'+p.id+'">'+T('explore_short')+'</button></div>';
   $('inStory').querySelectorAll('[data-slide]').forEach(function(b){b.onclick=function(){setSlide(+b.dataset.slide);};});
   setSlide(0);
 }
@@ -802,24 +993,24 @@ document.addEventListener('visibilitychange',function(){if(document.hidden)stopS
 
 /* ============================ SEARCH ============================ */
 var qType=null;
-function renderTypeChips(){$('typeChips').innerHTML=['All'].concat(TYPES).map(function(t){var v=t==='All'?null:t;return '<button class="fchip'+(qType===v?' on':'')+'" data-qtype="'+(v||'')+'">'+t+'</button>';}).join('');}
+function renderTypeChips(){$('typeChips').innerHTML=[null].concat(TYPES).map(function(t){return '<button class="fchip'+(qType===t?' on':'')+'" data-qtype="'+(t||'')+'">'+(t?W(t):T('all'))+'</button>';}).join('');}
 $('typeChips').addEventListener('click',function(e){var b=e.target.closest('[data-qtype]');if(!b)return;qType=b.dataset.qtype||null;renderTypeChips();renderResults();});
 $('q').addEventListener('input',function(){$('qClear').hidden=!$('q').value;renderResults();});
 $('qClear').onclick=function(){$('q').value='';$('qClear').hidden=true;renderResults();$('q').focus();};
 function renderResults(){
   var q=($('q').value||'').trim().toLowerCase();
-  var L=all().filter(function(p){if(qType&&p.type!==qType)return false;if(!q)return true;var hay=[p.name,p.city,p.country,p.region,p.type,p.tagline,p.desc,(p.hl||[]).join(' ')].join(' ').toLowerCase();return q.split(/\s+/).every(function(w){return hay.indexOf(w)>-1;});});
+  var L=all().filter(function(p){if(qType&&p.type!==qType)return false;if(!q)return true;var hay=[p.name,p.city,p.country,p.region,p.type,W(p.region),W(p.type),p.tagline,p.desc,(p.hl||[]).join(' ')].join(' ').toLowerCase();return q.split(/\s+/).every(function(w){return hay.indexOf(w)>-1;});});
   var r=$('results');
-  if(!L.length){r.innerHTML='<div class="card empty"><div class="ic">'+icon('search')+'</div><h3>No match</h3><p>Try a town, a country or a kind of stay.</p></div>';return;}
-  r.innerHTML=(q||qType?'':'<div class="caps" style="grid-column:1/-1;margin:4px 0 2px">'+L.length+' places</div>')+L.map(function(p){return '<button class="rcard" data-open="'+p.id+'"><div class="thumb">'+artOf(p,0)+'</div><div class="grow"><b>'+esc(p.name)+'</b><small>'+esc(p.city)+' · '+esc(p.country)+'</small><span class="ttype">'+esc(p.type)+(p.price?' · '+esc(p.price):'')+'</span></div><span class="bm'+(isSaved(p.id)?' on':'')+'" data-save="'+p.id+'" role="button" aria-label="Save">'+icon(isSaved(p.id)?'bookmark-f':'bookmark')+'</span></button>';}).join('');
+  if(!L.length){r.innerHTML='<div class="card empty"><div class="ic">'+icon('search')+'</div><h3>'+T('no_match_h')+'</h3><p>'+T('no_match_p')+'</p></div>';return;}
+  r.innerHTML=(q||qType?'':'<div class="caps" style="grid-column:1/-1;margin:4px 0 2px">'+T('places_n',L.length)+'</div>')+L.map(function(p){return '<button class="rcard" data-open="'+p.id+'"><div class="thumb">'+artOf(p,0)+'</div><div class="grow"><b>'+esc(p.name)+'</b><small>'+esc(p.city)+' · '+esc(p.country)+'</small><span class="ttype">'+W(p.type)+(p.price?' · '+esc(p.price):'')+'</span></div><span class="bm'+(isSaved(p.id)?' on':'')+'" data-save="'+p.id+'" role="button" aria-label="Save">'+icon(isSaved(p.id)?'bookmark-f':'bookmark')+'</span></button>';}).join('');
 }
 
 /* ============================ SAVED ============================ */
 function renderSaved(){
   var w=$('savedWrap'),L=saved.map(byId).filter(Boolean);
   $('stSaved').textContent=L.length;
-  if(!L.length){w.innerHTML='<div class="card empty"><div class="ic">'+icon('bookmark')+'</div><h3>Your journal starts with one place</h3><p>Tap the bookmark on a card to find it here.</p><button class="pill" data-go="discover" id="exploreBtn">Explore places</button></div>';$('exploreBtn').onclick=function(){go('discover');};return;}
-  w.innerHTML='<div class="caps" style="margin-bottom:12px">'+L.length+' saved</div><div class="sgrid">'+L.map(function(p){return '<button class="scard" data-open="'+p.id+'">'+artOf(p,0)+'<span class="x" data-save="'+p.id+'" role="button" aria-label="Remove">'+icon('x')+'</span><div class="t"><b>'+esc(p.name)+'</b><small>'+esc(p.city)+' · '+esc(p.country)+'</small></div></button>';}).join('')+'</div>';
+  if(!L.length){w.innerHTML='<div class="card empty"><div class="ic">'+icon('bookmark')+'</div><h3>'+T('saved_empty_h')+'</h3><p>'+T('saved_empty_p')+'</p><button class="pill" data-go="discover" id="exploreBtn">'+T('explore_places')+'</button></div>';$('exploreBtn').onclick=function(){go('discover');};return;}
+  w.innerHTML='<div class="caps" style="margin-bottom:12px">'+T('saved_n',L.length)+'</div><div class="sgrid">'+L.map(function(p){return '<button class="scard" data-open="'+p.id+'">'+artOf(p,0)+'<span class="x" data-save="'+p.id+'" role="button" aria-label="Remove">'+icon('x')+'</span><div class="t"><b>'+esc(p.name)+'</b><small>'+esc(p.city)+' · '+esc(p.country)+'</small></div></button>';}).join('')+'</div>';
 }
 </script>
 <script>
@@ -830,7 +1021,7 @@ $('scrim').onclick=function(){closeAll();};
 document.querySelectorAll('[data-close]').forEach(function(b){b.onclick=function(){closeAll();};});
 $('drawerBtn').onclick=function(){closeAll(true);$('drawer').classList.add('open');$('scrim').classList.add('open');document.body.style.overflow='hidden';};
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeAll();closeDetail();}});
-$('resetAll').onclick=function(){if(!confirm('Clear saved places, Traces, notes and your profile on this device?'))return;['saved','traces','comments','filters','profile'].forEach(function(k){try{localStorage.removeItem('lv_'+k);}catch(e){}});location.hash='';location.reload();};
+$('resetAll').onclick=function(){if(!confirm(T('clear_confirm')))return;['saved','traces','comments','filters','profile'].forEach(function(k){try{localStorage.removeItem('lv_'+k);}catch(e){}});location.hash='';location.reload();};
 $('shareApp').onclick=function(){openShare(null);};
 
 /* ============================ SHARE ============================ */
@@ -839,25 +1030,25 @@ function placeUrl(id){return location.origin+location.pathname+(id?'#place/'+id:
 function openShare(id){
   var p=id?byId(id):null;
   shareUrl=placeUrl(id);shareText=p?(p.name+' · '+p.city+', '+p.country+' — '+(p.tagline||'')+' '+shareUrl):('LocaVista — the places you keep. '+shareUrl);
-  $('shareTitle').textContent=p?('Share '+p.name):'Share LocaVista';
-  $('shareSub').textContent=p?(p.city+' · '+p.country):'Send the app to a friend.';
+  $('shareTitle').textContent=p?(T('share')+' · '+p.name):T('share_app');
+  $('shareSub').textContent=p?(p.city+' · '+p.country):T('share_sub_app');
   $('shareWa').href='https://wa.me/?text='+encodeURIComponent(shareText);
   $('shareNative').hidden=!navigator.share;
   openSheet('shareSheet');
 }
-function copyText(t,msg){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){toast(msg||'Link copied');},function(){prompt('Copy this link',t);});}else{prompt('Copy this link',t);}}
+function copyText(t,msg){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){toast(msg||T('t_copied'));},function(){prompt(T('copy_prompt'),t);});}else{prompt(T('copy_prompt'),t);}}
 $('shareCopy').onclick=function(){copyText(shareUrl);closeAll();};
 $('shareNative').onclick=function(){navigator.share({title:'LocaVista',text:shareText,url:shareUrl}).catch(function(){});closeAll();};
 
 /* ============================ COMMENTS ============================ */
 var commentId=null;
-function openComments(id){commentId=id;var p=byId(id);if(!p)return;$('cTitle').textContent='Notes · '+p.name;renderComments();openSheet('commentSheet');setTimeout(function(){$('cInput').focus();},350);}
+function openComments(id){commentId=id;var p=byId(id);if(!p)return;$('cTitle').textContent=T('notes')+' · '+p.name;renderComments();openSheet('commentSheet');setTimeout(function(){$('cInput').focus();},350);}
 function renderComments(){
   var L=comments[commentId]||[];
-  $('cList').innerHTML=L.length?L.map(function(c){return '<div class="c"><div class="avatar">'+esc((c.n||'?')[0].toUpperCase())+'</div><div><b>'+esc(c.n)+'</b><small>'+new Date(c.d).toLocaleDateString(undefined,{day:'numeric',month:'short'})+'</small><p>'+esc(c.t)+'</p></div></div>';}).join(''):'<div class="empty" style="padding:22px"><p style="margin:0">No notes yet. Be the first to leave one.</p></div>';
+  $('cList').innerHTML=L.length?L.map(function(c){return '<div class="c"><div class="avatar">'+esc((c.n||'?')[0].toUpperCase())+'</div><div><b>'+esc(c.n)+'</b><small>'+new Date(c.d).toLocaleDateString(undefined,{day:'numeric',month:'short'})+'</small><p>'+esc(c.t)+'</p></div></div>';}).join(''):'<div class="empty" style="padding:22px"><p style="margin:0">'+T('no_notes')+'</p></div>';
   var d=$('detail');if(d.classList.contains('open')&&detailId===commentId)renderDetailComments();
 }
-$('cForm').onsubmit=function(e){e.preventDefault();var t=$('cInput').value.trim();if(!t||!commentId)return;(comments[commentId]=comments[commentId]||[]).push({n:profile.name,t:t,d:Date.now()});save('comments',comments);$('cInput').value='';renderComments();toast('Note added');};
+$('cForm').onsubmit=function(e){e.preventDefault();var t=$('cInput').value.trim();if(!t||!commentId)return;(comments[commentId]=comments[commentId]||[]).push({n:profile.name,t:t,d:Date.now()});save('comments',comments);$('cInput').value='';renderComments();toast(T('note_added'));};
 
 /* ============================ DETAIL ============================ */
 var detailId=null;
@@ -866,20 +1057,20 @@ function openDetail(id){
   $('dArt').innerHTML=artOf(p,0);
   $('dSave').innerHTML=icon(isSaved(id)?'bookmark-f':'bookmark');
   var gallery=(p.photos&&p.photos.length?p.photos.map(function(u){return '<img src="'+u+'" alt="">';}):p.moods.map(function(m){return scene(p,m);}));
-  $('dBody').innerHTML='<div class="caps">'+esc(p.type)+' · '+esc(p.region)+'</div><h2>'+esc(p.name)+'</h2><div class="sub">'+icon('pin').replace('<svg','<svg style="display:inline;width:16px;height:16px;vertical-align:-2px"')+' '+esc(p.city)+', '+esc(p.country)+'</div>'+
+  $('dBody').innerHTML='<div class="caps">'+W(p.type)+' · '+W(p.region)+'</div><h2>'+esc(p.name)+'</h2><div class="sub">'+icon('pin').replace('<svg','<svg style="display:inline;width:16px;height:16px;vertical-align:-2px"')+' '+esc(p.city)+', '+esc(p.country)+'</div>'+
     '<p class="desc">'+esc(p.desc||p.tagline||'')+'</p>'+
-    '<div class="facts"><div class="f"><b>'+esc(p.type)+'</b><small>Type</small></div><div class="f"><b>'+esc(p.price||'On request')+'</b><small>Price</small></div><div class="f"><b>'+esc(p.country)+'</b><small>'+esc(p.region)+'</small></div></div>'+
-    (p.hl&&p.hl.length?'<div class="caps" style="margin-bottom:10px">Highlights</div><div class="hl">'+p.hl.map(function(h){return '<span>'+esc(h)+'</span>';}).join('')+'</div>':'')+
-    '<div class="caps" style="margin-bottom:10px">Gallery</div><div class="gallery">'+gallery.map(function(a,i){return '<button class="g" data-hero="'+i+'">'+a+'</button>';}).join('')+'</div>'+
-    '<div class="hostrow"><div class="avatar">'+esc((p.host||profile.name)[0])+'</div><div class="grow"><b>Hosted by '+esc(p.host||profile.name)+'</b><small>'+esc(p.hostSub||'Published from Host Studio')+'</small></div></div>'+
-    '<div class="ctas"><a class="pill white" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.maps||(p.city+', '+p.country))+'">'+icon('map')+' Open in Maps</a><button class="pill dark" data-comment="'+p.id+'">'+icon('chat')+' Leave a note</button></div>'+
-    '<div class="caps" style="margin-bottom:10px">Notes</div><div class="card comments" id="dComments"></div>';
+    '<div class="facts"><div class="f"><b>'+W(p.type)+'</b><small>'+T('type')+'</small></div><div class="f"><b>'+esc(p.price||T('on_request'))+'</b><small>'+T('price')+'</small></div><div class="f"><b>'+esc(p.country)+'</b><small>'+W(p.region)+'</small></div></div>'+
+    (p.hl&&p.hl.length?'<div class="caps" style="margin-bottom:10px">'+T('highlights')+'</div><div class="hl">'+p.hl.map(function(h){return '<span>'+esc(h)+'</span>';}).join('')+'</div>':'')+
+    '<div class="caps" style="margin-bottom:10px">'+T('gallery')+'</div><div class="gallery">'+gallery.map(function(a,i){return '<button class="g" data-hero="'+i+'">'+a+'</button>';}).join('')+'</div>'+
+    '<div class="hostrow"><div class="avatar">'+esc((p.host||profile.name)[0])+'</div><div class="grow"><b>'+T('hosted_by')+' '+esc(p.host||profile.name)+'</b><small>'+esc(p.hostSub||T('from_studio'))+'</small></div></div>'+
+    '<div class="ctas"><a class="pill white" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.maps||(p.city+', '+p.country))+'">'+icon('map')+' '+T('open_maps')+'</a><button class="pill dark" data-comment="'+p.id+'">'+icon('chat')+' '+T('leave_note')+'</button></div>'+
+    '<div class="caps" style="margin-bottom:10px">'+T('notes')+'</div><div class="card comments" id="dComments"></div>';
   $('dBody').querySelectorAll('[data-hero]').forEach(function(b){b.onclick=function(){$('dArt').innerHTML=b.innerHTML;$('detail').scrollTo({top:0,behavior:'smooth'});};});
   renderDetailComments();
   $('detail').classList.add('open');$('detail').scrollTop=0;document.body.style.overflow='hidden';
   try{history.replaceState(null,'','#place/'+id);}catch(e){}
 }
-function renderDetailComments(){var L=comments[detailId]||[];$('dComments').innerHTML=L.length?L.map(function(c){return '<div class="c"><div class="avatar">'+esc((c.n||'?')[0].toUpperCase())+'</div><div><b>'+esc(c.n)+'</b><small>'+new Date(c.d).toLocaleDateString(undefined,{day:'numeric',month:'short'})+'</small><p>'+esc(c.t)+'</p></div></div>';}).join(''):'<p class="muted">No notes yet.</p>';}
+function renderDetailComments(){var L=comments[detailId]||[];$('dComments').innerHTML=L.length?L.map(function(c){return '<div class="c"><div class="avatar">'+esc((c.n||'?')[0].toUpperCase())+'</div><div><b>'+esc(c.n)+'</b><small>'+new Date(c.d).toLocaleDateString(undefined,{day:'numeric',month:'short'})+'</small><p>'+esc(c.t)+'</p></div></div>';}).join(''):'<p class="muted">'+T('no_notes_yet')+'</p>';}
 function closeDetail(){if(!$('detail').classList.contains('open'))return;$('detail').classList.remove('open');document.body.style.overflow='';try{history.replaceState(null,'','#'+view);}catch(e){}}
 $('dClose').onclick=closeDetail;
 $('dSave').onclick=function(){toggleSave(detailId);};
@@ -890,8 +1081,8 @@ var SWATCHES=[['lagoon','day'],['coast','dusk'],['island','day'],['mountain','da
 var draft={scene:'lagoon',mood:'day',photos:[]};
 function slug(s){return s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'place';}
 function draftPlace(){
-  var name=$('fName').value.trim()||'Your place',city=$('fCity').value.trim()||'Somewhere',country=$('fCountry').value.trim()||'Earth';
-  return {id:'t-'+slug(name)+'-'+Date.now().toString(36),name:name,city:city,country:country,region:'Your Traces',type:$('fType').value,price:$('fPrice').value.trim(),tagline:$('fTag').value.trim(),desc:$('fDesc').value.trim(),hl:$('fHl').value.split(',').map(function(s){return s.trim();}).filter(Boolean),scene:draft.scene,moods:[draft.mood,'dusk','night'].filter(function(v,i,a){return a.indexOf(v)===i;}),photos:draft.photos.slice(),mine:true,host:profile.name,hostSub:'Published from Host Studio',story:null,d:Date.now()};
+  var name=$('fName').value.trim()||T('your_place'),city=$('fCity').value.trim()||T('somewhere'),country=$('fCountry').value.trim()||'';
+  return {id:'t-'+slug(name)+'-'+Date.now().toString(36),name:name,city:city,country:country,region:'own',type:$('fType').value,price:$('fPrice').value.trim(),tagline:$('fTag').value.trim(),desc:$('fDesc').value.trim(),hl:$('fHl').value.split(',').map(function(s){return s.trim();}).filter(Boolean),scene:draft.scene,moods:[draft.mood,'dusk','night'].filter(function(v,i,a){return a.indexOf(v)===i;}),photos:draft.photos.slice(),mine:true,host:profile.name,hostSub:T('from_studio'),story:null,d:Date.now()};
 }
 function renderPreview(){var p=draftPlace();$('studioPreview').outerHTML=cardHTML(p,0,1).replace('class="pcard"','class="pcard" id="studioPreview"');}
 function renderSwatches(){$('swatches').innerHTML=SWATCHES.map(function(s){return '<button type="button" class="sw'+(draft.scene===s[0]&&draft.mood===s[1]?' on':'')+'" data-sw="'+s[0]+':'+s[1]+'" aria-label="'+s[0]+'">'+scene({id:'sw-'+s[0],scene:s[0]},s[1])+'</button>';}).join('');}
@@ -903,7 +1094,7 @@ $('drop').addEventListener('dragleave',function(){$('drop').classList.remove('ov
 $('drop').addEventListener('drop',function(e){e.preventDefault();$('drop').classList.remove('over');addPhotos(e.dataTransfer.files);});
 $('fPhotos').onchange=function(){addPhotos(this.files);this.value='';};
 function shrink(file,max,cb){var img=new Image(),url=URL.createObjectURL(file);img.onload=function(){var s=Math.min(1,max/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);cb(c.toDataURL('image/jpeg',.82));};img.onerror=function(){URL.revokeObjectURL(url);cb(null);};img.src=url;}
-function addPhotos(files){var list=Array.prototype.slice.call(files||[]).filter(function(f){return /^image\//.test(f.type);}).slice(0,6-draft.photos.length);if(!list.length){if(draft.photos.length>=6)toast('6 photos max');return;}var left=list.length;list.forEach(function(f){shrink(f,1200,function(d){if(d)draft.photos.push(d);if(--left===0){renderPhotos();renderPreview();}});});}
+function addPhotos(files){var list=Array.prototype.slice.call(files||[]).filter(function(f){return /^image\//.test(f.type);}).slice(0,6-draft.photos.length);if(!list.length){if(draft.photos.length>=6)toast(T('t_max_photos'));return;}var left=list.length;list.forEach(function(f){shrink(f,1200,function(d){if(d)draft.photos.push(d);if(--left===0){renderPhotos();renderPreview();}});});}
 function renderPhotos(){$('photoGrid').innerHTML=draft.photos.map(function(u,i){return '<div class="p"><img src="'+u+'" alt=""><button type="button" data-rm="'+i+'" aria-label="Remove">✕</button></div>';}).join('');}
 $('photoGrid').addEventListener('click',function(e){var b=e.target.closest('[data-rm]');if(!b)return;draft.photos.splice(+b.dataset.rm,1);renderPhotos();renderPreview();});
 function resetForm(){$('traceForm').reset();draft={scene:'lagoon',mood:'day',photos:[]};renderPhotos();renderSwatches();renderPreview();}
@@ -911,57 +1102,85 @@ $('fReset').onclick=resetForm;
 $('traceForm').onsubmit=function(e){
   e.preventDefault();var p=draftPlace();
   traces.unshift(p);
-  if(!save('traces',traces)){traces.shift();toast('Not enough storage for these photos. Try fewer or smaller photos.');return;}
+  if(!save('traces',traces)){traces.shift();toast(T('t_storage'));return;}
   resetForm();renderFeed();renderMine();renderProfile();
-  toast('Published · '+p.name);
+  toast(T('t_published')+' · '+p.name);
   document.querySelectorAll('[data-studio]')[1].click();
 };
 document.querySelectorAll('[data-studio]').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('[data-studio]').forEach(function(x){x.classList.toggle('on',x===b);});var mine=b.dataset.studio==='mine';$('studioNew').hidden=mine;$('studioMine').hidden=!mine;if(mine)renderMine();});});
 function renderMine(){
   $('traceCount').textContent=traces.length?'· '+traces.length:'';$('stTraces').textContent=traces.length;
   var w=$('studioMine');
-  if(!traces.length){w.innerHTML='<div class="card empty"><div class="ic blue">'+icon('globe')+'</div><h3>Your next Trace starts here</h3><p>Listings and stories you publish will appear here, in Discover and on your profile.</p><button class="pill" id="newTraceBtn">New Trace</button></div>';$('newTraceBtn').onclick=function(){document.querySelector('[data-studio="new"]').click();};return;}
+  if(!traces.length){w.innerHTML='<div class="card empty"><div class="ic blue">'+icon('globe')+'</div><h3>'+T('mine_empty_h')+'</h3><p>'+T('mine_empty_p')+'</p><button class="pill" id="newTraceBtn">'+T('new_trace')+'</button></div>';$('newTraceBtn').onclick=function(){document.querySelector('[data-studio="new"]').click();};return;}
   w.innerHTML='<div class="tlist">'+traces.map(function(p){return '<div class="tl"><button class="thumb" data-open="'+p.id+'" style="padding:0;border:0">'+artOf(p,0)+'</button><button class="grow" style="text-align:left" data-open="'+p.id+'"><b>'+esc(p.name)+'</b><small>'+esc(p.city)+' · '+esc(p.country)+' · '+new Date(p.d).toLocaleDateString()+'</small></button><button class="del" data-del="'+p.id+'" aria-label="Delete">'+icon('trash')+'</button></div>';}).join('')+'</div>';
 }
-$('studioMine').addEventListener('click',function(e){var b=e.target.closest('[data-del]');if(!b)return;var p=byId(b.dataset.del);if(!confirm('Delete "'+p.name+'"?'))return;traces=traces.filter(function(x){return x.id!==p.id;});save('traces',traces);var i=saved.indexOf(p.id);if(i>-1){saved.splice(i,1);save('saved',saved);}renderMine();renderFeed();renderProfile();toast('Deleted');});
+$('studioMine').addEventListener('click',function(e){var b=e.target.closest('[data-del]');if(!b)return;var p=byId(b.dataset.del);if(!confirm(T('del_confirm').replace('{n}',p.name)))return;traces=traces.filter(function(x){return x.id!==p.id;});save('traces',traces);var i=saved.indexOf(p.id);if(i>-1){saved.splice(i,1);save('saved',saved);}renderMine();renderFeed();renderProfile();toast(T('t_deleted'));});
 
 /* ============================ PROFILE ============================ */
 function avatarHTML(){return profile.photo?'<img src="'+profile.photo+'" alt="">':esc((profile.name||'?')[0].toUpperCase());}
 function renderProfile(){
   $('pAvatar').innerHTML=avatarHTML();$('pName').textContent=profile.name;$('pHandle').textContent=profile.handle;
-  $('pBio').textContent=profile.bio||'Add a short bio about the way you travel or host.';
-  $('pLoc').textContent=profile.loc||'Location not set';$('pRole').textContent=profile.role;
-  $('pVis').innerHTML=(profile.priv?icon('eye-off')+'<span>Private</span>':icon('globe')+'<span>Public</span>');
+  $('pBio').textContent=profile.bio||T('bio_ph');
+  $('pLoc').textContent=profile.loc||T('loc_unset');$('pRole').textContent=W(profile.role);
+  $('pVis').innerHTML=(profile.priv?icon('eye-off')+'<span>'+T('private')+'</span>':icon('globe')+'<span>'+T('public')+'</span>');
   $('stTraces').textContent=traces.length;$('stSaved').textContent=saved.length;
   var a=$('pActivity');
-  if(!traces.length){a.innerHTML='<div class="empty" style="padding:26px 10px"><div class="ic blue">'+icon('globe')+'</div><h3>Your next Trace starts here</h3><p>Published listings, stories and observations will appear on this profile.</p><button class="pill ghost" id="openStudio">Open Host Studio</button></div>';$('openStudio').onclick=function(){go('studio');};}
-  else{a.innerHTML='<div class="caps" style="margin-bottom:8px">Recent Traces</div><div class="alist">'+traces.slice(0,6).map(function(p){return '<button class="it" data-open="'+p.id+'"><div class="thumb">'+artOf(p,0)+'</div><div class="grow"><b>'+esc(p.name)+'</b><small>'+esc(p.city)+' · '+esc(p.country)+'</small></div>'+icon('right').replace('<svg','<svg style="width:20px;height:20px;color:var(--muted)"')+'</button>';}).join('')+'</div>';}
+  if(!traces.length){a.innerHTML='<div class="empty" style="padding:26px 10px"><div class="ic blue">'+icon('globe')+'</div><h3>'+T('act_empty_h')+'</h3><p>'+T('act_empty_p')+'</p><button class="pill ghost" id="openStudio">'+T('open_studio')+'</button></div>';$('openStudio').onclick=function(){go('studio');};}
+  else{a.innerHTML='<div class="caps" style="margin-bottom:8px">'+T('recent_traces')+'</div><div class="alist">'+traces.slice(0,6).map(function(p){return '<button class="it" data-open="'+p.id+'"><div class="thumb">'+artOf(p,0)+'</div><div class="grow"><b>'+esc(p.name)+'</b><small>'+esc(p.city)+' · '+esc(p.country)+'</small></div>'+icon('right').replace('<svg','<svg style="width:20px;height:20px;color:var(--muted)"')+'</button>';}).join('')+'</div>';}
   var c=$('pCollections'),L=saved.map(byId).filter(Boolean);
-  if(!L.length){c.innerHTML='<div class="empty" style="padding:26px 10px"><div class="ic">'+icon('bookmark')+'</div><h3>No collections yet</h3><p>Saved places are grouped by country here.</p><button class="pill ghost" id="goDiscover">Explore places</button></div>';$('goDiscover').onclick=function(){go('discover');};}
+  if(!L.length){c.innerHTML='<div class="empty" style="padding:26px 10px"><div class="ic">'+icon('bookmark')+'</div><h3>'+T('col_empty_h')+'</h3><p>'+T('col_empty_p')+'</p><button class="pill ghost" id="goDiscover">'+T('explore_places')+'</button></div>';$('goDiscover').onclick=function(){go('discover');};}
   else{var g={};L.forEach(function(p){(g[p.country]=g[p.country]||[]).push(p);});c.innerHTML=Object.keys(g).sort().map(function(k){return '<div class="caps" style="margin:6px 0 10px">'+esc(k)+' · '+g[k].length+'</div><div class="sgrid" style="margin-bottom:18px">'+g[k].map(function(p){return '<button class="scard" data-open="'+p.id+'">'+artOf(p,0)+'<div class="t"><b>'+esc(p.name)+'</b><small>'+esc(p.city)+'</small></div></button>';}).join('')+'</div>';}).join('');}
-  $('pAccount').innerHTML='<div class="kv"><div><b>Local profile</b><small>Not signed in. Your data lives in this browser only.</small></div></div>'+
-    '<div class="kv"><div><b>Private profile</b><small>Hide your footprint from the public link</small></div><button class="toggle'+(profile.priv?' on':'')+'" id="privToggle" aria-label="Private profile"></button></div>'+
-    '<div class="kv"><div><b>Public link</b><small>'+esc(placeUrl(null))+'#u/'+esc(profile.handle)+'</small></div><button class="pill sm dark" id="copyLink2">Copy</button></div>'+
-    '<div class="kv"><div><b>Export my data</b><small>Saved places, Traces, notes and profile as JSON</small></div><button class="pill sm dark" id="exportBtn">Export</button></div>'+
-    '<div class="kv"><div><b>Clear this device</b><small>Remove everything LocaVista stored here</small></div><button class="pill sm ghost" id="clearBtn" style="color:var(--danger)">Clear</button></div>';
+  $('pAccount').innerHTML='<div class="kv"><div><b>'+T('acc_local_h')+'</b><small>'+T('acc_local_p')+'</small></div></div>'+
+    '<div class="kv"><div><b>'+T('acc_private_h')+'</b><small>'+T('acc_private_p')+'</small></div><button class="toggle'+(profile.priv?' on':'')+'" id="privToggle" aria-label="'+T('acc_private_h')+'"></button></div>'+
+    '<div class="kv"><div><b>'+T('acc_link')+'</b><small>'+esc(placeUrl(null))+'#u/'+esc(profile.handle)+'</small></div><button class="pill sm dark" id="copyLink2">'+T('copy')+'</button></div>'+
+    '<div class="kv"><div><b>'+T('acc_export_h')+'</b><small>'+T('acc_export_p')+'</small></div><button class="pill sm dark" id="exportBtn">'+T('export')+'</button></div>'+
+    '<div class="kv"><div><b>'+T('acc_clear_h')+'</b><small>'+T('acc_clear_p')+'</small></div><button class="pill sm ghost" id="clearBtn" style="color:var(--danger)">'+T('clear')+'</button></div>';
   $('privToggle').onclick=function(){profile.priv=!profile.priv;save('profile',profile);renderProfile();};
-  $('copyLink2').onclick=function(){copyText(placeUrl(null)+'#u/'+profile.handle,'Profile link copied');};
-  $('exportBtn').onclick=function(){var data=JSON.stringify({profile:profile,saved:saved,traces:traces,comments:comments},null,2);var a=document.createElement('a');a.href='data:application/json;charset=utf-8,'+encodeURIComponent(data);a.download='locavista-export.json';document.body.appendChild(a);a.click();a.remove();toast('Export ready');};
+  $('copyLink2').onclick=function(){copyText(placeUrl(null)+'#u/'+profile.handle,T('t_profile_copied'));};
+  $('exportBtn').onclick=function(){var data=JSON.stringify({profile:profile,saved:saved,traces:traces,comments:comments},null,2);var a=document.createElement('a');a.href='data:application/json;charset=utf-8,'+encodeURIComponent(data);a.download='locavista-export.json';document.body.appendChild(a);a.click();a.remove();toast(T('t_export'));};
   $('clearBtn').onclick=function(){$('resetAll').click();};
 }
 document.querySelectorAll('[data-ptab]').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('[data-ptab]').forEach(function(x){x.classList.toggle('on',x===b);});['activity','collections','account'].forEach(function(t){$('p'+t[0].toUpperCase()+t.slice(1)).hidden=t!==b.dataset.ptab;});});});
-$('copyLink').onclick=function(){copyText(placeUrl(null)+'#u/'+profile.handle,'Profile link copied');};
+$('copyLink').onclick=function(){copyText(placeUrl(null)+'#u/'+profile.handle,T('t_profile_copied'));};
 $('editProfileBtn').onclick=function(){$('epName').value=profile.name;$('epHandle').value=profile.handle;$('epBio').value=profile.bio;$('epLoc').value=profile.loc;$('epRole').value=profile.role;$('epPrivate').classList.toggle('on',profile.priv);draft.pphoto=profile.photo;$('epAvatar').innerHTML=avatarHTML();openSheet('profileSheet');};
 $('epPrivate').onclick=function(){this.classList.toggle('on');};
 $('epPhotoBtn').onclick=function(){$('epPhoto').click();};
 $('epPhoto').onchange=function(){var f=this.files[0];this.value='';if(!f)return;shrink(f,400,function(d){if(d){draft.pphoto=d;$('epAvatar').innerHTML='<img src="'+d+'" alt="">';}});};
 $('epPhotoRm').onclick=function(){draft.pphoto=null;$('epAvatar').innerHTML=esc(($('epName').value||'?')[0].toUpperCase());};
-$('profileForm').onsubmit=function(e){e.preventDefault();profile.name=$('epName').value.trim()||profile.name;profile.handle=($('epHandle').value.trim().toLowerCase()||profile.handle).replace(/[^a-z0-9._]/g,'');profile.bio=$('epBio').value.trim();profile.loc=$('epLoc').value.trim();profile.role=$('epRole').value;profile.priv=$('epPrivate').classList.contains('on');profile.photo=draft.pphoto||null;if(!save('profile',profile)){toast('Photo too large to store. Try a smaller one.');return;}closeAll();renderProfile();toast('Profile saved');};
+$('profileForm').onsubmit=function(e){e.preventDefault();profile.name=$('epName').value.trim()||profile.name;profile.handle=($('epHandle').value.trim().toLowerCase()||profile.handle).replace(/[^a-z0-9._]/g,'');profile.bio=$('epBio').value.trim();profile.loc=$('epLoc').value.trim();profile.role=$('epRole').value;profile.priv=$('epPrivate').classList.contains('on');profile.photo=draft.pphoto||null;if(!save('profile',profile)){toast(T('t_photo_large'));return;}closeAll();renderProfile();toast(T('t_profile_saved'));};
 
 /* ============================ INIT ============================ */
+/* ---------------- language switching ---------------- */
+function langRows(){
+  return Object.keys(LANGS).map(function(c){
+    return '<button class="kv" style="width:100%;text-align:left" data-lang="'+c+'"><div><b>'+LANGS[c]+'</b><small>'+(I18N[c].nav_discover)+' · '+(I18N[c].nav_saved)+'</small></div>'+(lang===c?'<svg style="width:22px;height:22px;color:var(--accent)"><use href="#i-check"/></svg>':'')+'</button>';
+  }).join('');
+}
+function renderLangUI(){
+  $('langList').innerHTML=langRows();
+  $('langChipsDrawer').innerHTML=Object.keys(LANGS).map(function(c){return '<button class="fchip'+(lang===c?' on':'')+'" data-lang="'+c+'">'+c.toUpperCase()+'</button>';}).join('');
+}
+function setLang(l){
+  if(!I18N[l]||l===lang)return closeAll();
+  lang=l;try{localStorage.setItem('lv_lang',l);}catch(e){}
+  applyStatic();renderAll();closeAll();
+  toast(LANGS[l]);
+}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-lang]');if(b)setLang(b.dataset.lang);});
+$('langBtn').onclick=function(){renderLangUI();openSheet('langSheet');};
+
+function renderAll(){
+  renderLangUI();syncFilterUI();renderTypeChips();renderFeed();renderResults();renderSaved();
+  renderSwatches();renderPreview();renderMine();renderProfile();
+  if(!$('feedStories').hidden){renderStrip();showStory(storyIdx);}
+  if($('detail').classList.contains('open')&&detailId)openDetail(detailId);
+}
+
+/* ---------------- init ---------------- */
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.1});
 document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
-syncFilterUI();renderFeed();renderTypeChips();renderResults();renderSaved();renderSwatches();renderPhotos();renderPreview();renderMine();renderProfile();
+lang=detectLang();applyStatic();
+renderAll();renderPhotos();
 (function(){var h=location.hash.replace('#','');if(h.indexOf('place/')===0){var id=h.slice(6);if(byId(id)){openDetail(id);return;}}if(['discover','search','saved','studio','profile'].indexOf(h)>-1)go(h);})();
 </script>
 </body>
